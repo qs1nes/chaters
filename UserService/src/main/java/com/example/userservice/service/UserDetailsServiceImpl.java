@@ -25,7 +25,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                     log.error("User not found: {}", username);
                     return new UsernameNotFoundException("User not found: " + username);
                 });
-        log.debug("User loaded successfully: {}", username);
+        log.info("User loaded successfully: {}", username);
         return new CustomUserDetails(user);
     }
 }

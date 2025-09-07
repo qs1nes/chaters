@@ -28,7 +28,13 @@ public class FollowersService {
 
 
     public List<FollowerResponseDTO> getAllFollowers(Long userId) {
-        log.info("Fetching all followers for userId={}", userId);
+        log.info("Fetching all followers for user by Id={}", userId);
+
+        if (userId == null || userId <= 0) {
+            log.error("Invalid userId{} in getAllFollowers", userId);
+            throw new IllegalArgumentException("User id cannot be null or empty");
+        }
+
         UserEntity user = userRepository.findById(userId)
                 .orElseThrow(() -> {
                     log.error("User not found with id={} in getALLFollowers", userId);
@@ -36,7 +42,7 @@ public class FollowersService {
                 });
 
         List<FollowersEntity> followers = followersRepository.findByUser(user);
-        log.debug("Found {} followers for userId={}", followers.size(), userId);
+        log.info("Found {} followers for userId={}", followers.size(), userId);
 
         return followers.stream()
                 .map(followerResponseFactory::toFollowerDto)
@@ -46,34 +52,52 @@ public class FollowersService {
 
     public boolean existsByUserAndFollower(Long followerId, Long userId) {
         log.info("Checking if followerId={} follows userId={}", followerId, userId);
+
+        if (userId == null || userId <= 0) {
+            log.error("Invalid userId{} in existsByUserAndFollower", userId);
+            throw new IllegalArgumentException("User id cannot be null or empty");
+        }
+
+        if (followerId == null || followerId <= 0) {
+            log.error("Invalid followerId{} in existsByUserAndFollower", followerId);
+            throw new IllegalArgumentException("User id cannot be null or empty");
+        }
+
         UserEntity user = userRepository.findById(userId)
                 .orElseThrow(() -> {
                     log.error("User not found with id={} in existsByUserAndFollower", userId);
                     return new IllegalArgumentException("User not found");
                 });
 
-        log.info("Fetching all followers by followerId={}", followerId);
         UserEntity follower = userRepository.findById(followerId)
                 .orElseThrow(() -> {
                     log.error("User not found with followerId={} in existsByUserAndFollower", followerId);
                     return new IllegalArgumentException("Follower not found");
                 });
 
+
+        log.debug("Exists followerId={} follows userId={}", followerId, userId);
         boolean exists = followersRepository.existsByUserAndFollower(user, follower);
-        log.debug("Follower relation exists? {}", exists);
+        log.info("Follower relation exists? {}", exists);
         return exists;
     }
 
     public List<FollowerResponseDTO> getFollowing(Long userId) {
         log.info("Fetching if user have follow on userId={}", userId);
+
+        if (userId == null || userId <= 0) {
+            log.error("Invalid userId:{} in getFollowing ", userId);
+            throw new IllegalArgumentException("User id cannot be null or empty");
+        }
+
         UserEntity user = userRepository.findById(userId)
                 .orElseThrow(() -> {
-                    log.error("User not found with id={} in getFollowing", userId);
+                    log.error("User not found with id:{} in getFollowing", userId);
                     return new IllegalArgumentException("User not found");
                 });
 
         List<FollowersEntity> following = followersRepository.findByFollower(user);
-        log.debug("UserId={} follows {} users", userId, following.size());
+        log.info("UserId={} follows on {} users", userId, following.size());
 
         return following.stream()
                 .map(followerResponseFactory::toFollowerDto)
@@ -82,6 +106,17 @@ public class FollowersService {
 
     public FollowerResponseDTO follow(Long followerId, Long userId) {
         log.info("UserId={} attempts to follow userId={}", followerId, userId);
+
+        if(userId == null || userId <= 0) {
+            log.error("Invalid userId:{} in follow", userId);
+            throw new IllegalArgumentException("User id cannot be null or empty");
+        }
+
+        if (followerId == null || followerId <= 0) {
+            log.error("Invalid followerId{} in follow", followerId);
+            throw new IllegalArgumentException("User id cannot be null or empty");
+        }
+
         if (followerId.equals(userId)) {
             log.warn("UserId={} tried to follow themselves", userId);
             throw new IllegalArgumentException("User cannot follow themselves");
@@ -117,6 +152,17 @@ public class FollowersService {
 
     public void unfollow(Long followerId, Long userId) {
         log.info("UserId={} attempts to unfollow userId={}", followerId, userId);
+
+        if(userId == null || userId <= 0 ) {
+            log.error("Invalid userId:{} in unfollow", userId);
+            throw new IllegalArgumentException("User id cannot be null or empty");
+        }
+
+        if (followerId == null || followerId <= 0) {
+            log.error("Invalid followerId{} in unfollow", followerId);
+            throw new IllegalArgumentException("User id cannot be null or empty");
+        }
+
         UserEntity user = userRepository.findById(userId)
                 .orElseThrow(() -> {
                     log.error("User not found with id={} in attempts to unfollow user", userId);

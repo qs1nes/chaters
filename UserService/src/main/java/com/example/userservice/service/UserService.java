@@ -29,7 +29,7 @@ public class UserService {
 
 
     public Optional<UserEntity> findByUserName(String userName){
-        log.info("Finding user by userName {}", userName);
+        log.info("Method to finding user by userName");
         if(userName == null || userName.trim().isEmpty()){
             log.error("Username is null or empty");
             throw new IllegalArgumentException("Username cannot be null or empty");
@@ -39,30 +39,50 @@ public class UserService {
     }
 
     public Optional<UserEntity> findByUserId(Long id){
-        log.info("Finding user by userId {}", id);
+        log.info("Method to finding user by userId");
+        if (id == null) {
+            log.error("User ID is null");
+            throw new IllegalArgumentException("User ID cannot be null");
+        }
         return userRepository.findById(id);
     }
 
 
     public void deleteUser(Long id){
-        log.info("Deleting user by userId {}", id);
+        log.info("Method to deleting user by userId ");
         if (!userRepository.existsById(id)) {
             log.error("User with id {} does not exist", id);
             throw new IllegalArgumentException("User not found");
+        }
+        if (id == null || id <= 0) {
+            log.error("User id is null or invalid: {}", id);
+            throw new IllegalArgumentException("User id cannot be null or empty");
         }
         log.info("Deleting user by userId {}", id);
         userRepository.deleteById(id);
     }
 
-    public boolean existsByEmail(String email){
+    public boolean existsByEmail(String email) {
         log.info("Checking if user with email {}", email);
+        if (email == null || email.trim().isEmpty()) {
+            log.error("Email is null or empty");
+            throw new IllegalArgumentException("Email cannot be null or empty");
+        }
+
         return userRepository.existsByEmail(email);
     }
 
-    public boolean existsByUsername(String username){
+    public boolean existsByUsername(String username) {
         log.info("Checking if user with username {}", username);
+
+        if (username == null || username.trim().isEmpty()) {
+            log.error("Username is null or empty");
+            throw new IllegalArgumentException("Username cannot be null or empty");
+        }
+
         return userRepository.existsByUsername(username);
     }
+
 
 
     //    public UserResponseDTO createUser(UserRequestDTO userRequestDTO){
