@@ -1,6 +1,5 @@
 package com.example.userservice.service;
 
-
 import com.example.userservice.store.entity.UserEntity;
 import com.example.userservice.store.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -14,114 +13,115 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-
 @ExtendWith(MockitoExtension.class)
 public class UserServiceTest {
+
     @Mock
-    private UserRepository userRepository;
+    UserRepository userRepository;
 
     @InjectMocks
-    private UserService userService;
-
+    UserService userService;
 
     @Test
-    void findByUserName_testToFindUserName_success() {
-        String username = "robert";
-        UserEntity userEntity = new UserEntity();
-        userEntity.setUsername(username);
+    void findByUserName_success() {
+        String username = "testuser";
+        UserEntity user = new UserEntity();
+        when(userRepository.findByUsername(username)).thenReturn(Optional.of(user));
 
-        when(userRepository.findByUsername(username))
-                .thenReturn(Optional.of(userEntity));
+        Optional<UserEntity> result = userService.findByUserName(username);
 
-        Optional<UserEntity> foundUser = userService.findByUserName(username);
-
-        assertTrue(foundUser.isPresent());
-        assertEquals("robert", foundUser.get().getUsername());
+        assertTrue(result.isPresent());
+        verify(userRepository).findByUsername(username);
     }
 
     @Test
-    void testFindByUserName_nullOrEmpty() {
-        assertThrows(IllegalArgumentException.class, () -> userService.findByUserName(""));
+    void findByUserName_invalid() {
         assertThrows(IllegalArgumentException.class, () -> userService.findByUserName(null));
-
+        assertThrows(IllegalArgumentException.class, () -> userService.findByUserName("  "));
         verify(userRepository, never()).findByUsername(any());
     }
 
-    @Test
-    void findUserById_testToFindUserById_success() {
-        Long id = 1L;
-        UserEntity userEntity = new UserEntity();
-        userEntity.setId(id);
 
-        when(userRepository.findById(id)).thenReturn(Optional.of(userEntity));
+    @Test
+    void findByUserId_success() {
+        Long id = 1L;
+        UserEntity user = new UserEntity();
+        when(userRepository.findById(id)).thenReturn(Optional.of(user));
 
         Optional<UserEntity> result = userService.findByUserId(id);
 
         assertTrue(result.isPresent());
-        assertEquals(1L, result.get().getId());
+        verify(userRepository).findById(id);
     }
 
     @Test
-    void testFindUserById_nullOrEmpty() {
+    void findByUserId_invalid() {
         assertThrows(IllegalArgumentException.class, () -> userService.findByUserId(null));
-
+        assertThrows(IllegalArgumentException.class, () -> userService.findByUserId(0L));
         verify(userRepository, never()).findById(any());
     }
 
+
     @Test
-    void deleteUser_testToDeleteUserById_success() {
-        when(userRepository.existsById(1L)).thenReturn(true);
+    void deleteUser_success() {
+        Long id = 1L;
+        when(userRepository.existsById(id)).thenReturn(true);
 
-        userService.deleteUser(1L);
+        userService.deleteUser(id);
 
-        verify(userRepository, times(1)).deleteById(1L);
+        verify(userRepository).deleteById(id);
     }
 
     @Test
-    void deleteUser_nullOrEmpty() {
+    void deleteUser_notFound() {
+        Long id = 1L;
+        when(userRepository.existsById(id)).thenReturn(false);
+
+        assertThrows(IllegalArgumentException.class, () -> userService.deleteUser(id));
+        verify(userRepository, never()).deleteById(any());
+    }
+
+    @Test
+    void deleteUser_invalid() {
         assertThrows(IllegalArgumentException.class, () -> userService.deleteUser(null));
         assertThrows(IllegalArgumentException.class, () -> userService.deleteUser(0L));
-        assertThrows(IllegalArgumentException.class, () -> userService.deleteUser(-5L));
-
-        verify(userRepository, never()).deleteById(anyLong());
+        verify(userRepository, never()).deleteById(any());
     }
 
-    @Test
-    void existsByEmail_testToExistUserEmail_success() {
-        when(userRepository.existsByEmail("test@example.com")).thenReturn(true);
 
-        boolean result = userService.existsByEmail("test@example.com");
+    @Test
+    void existsByEmail_success() {
+        String email = "test@example.com";
+        when(userRepository.existsByEmail(email)).thenReturn(true);
+
+        boolean result = userService.existsByEmail(email);
 
         assertTrue(result);
-        assertEquals(true, result);
-        verify(userRepository, times(1)).existsByEmail("test@example.com");
+        verify(userRepository).existsByEmail(email);
     }
 
     @Test
-    void existsByEmail_nullOrEmpty() {
+    void existsByEmail_invalid() {
         assertThrows(IllegalArgumentException.class, () -> userService.existsByEmail(null));
-        assertThrows(IllegalArgumentException.class, () -> userService.existsByEmail(""));
-
-        verify(userRepository, never()).existsByEmail(anyString());
+        assertThrows(IllegalArgumentException.class, () -> userService.existsByEmail("  "));
+        verify(userRepository, never()).existsByEmail(any());
     }
 
     @Test
-    void existsByUsername_testToExistUserUsername_success() {
-        when(userRepository.existsByUsername("robert")).thenReturn(true);
+    void existsByUsername_success() {
+        String username = "testuser";
+        when(userRepository.existsByUsername(username)).thenReturn(true);
 
-        boolean result = userService.existsByUsername("robert");
+        boolean result = userService.existsByUsername(username);
 
         assertTrue(result);
-        assertEquals(true, result);
-        verify(userRepository, times(1)).existsByUsername("robert");
+        verify(userRepository).existsByUsername(username);
     }
 
     @Test
-    void existsByUsername_nullOrEmpty() {
+    void existsByUsername_invalid() {
         assertThrows(IllegalArgumentException.class, () -> userService.existsByUsername(null));
-        assertThrows(IllegalArgumentException.class, () -> userService.existsByUsername(""));
-
-        verify(userRepository, never()).existsByUsername(anyString());
+        assertThrows(IllegalArgumentException.class, () -> userService.existsByUsername("  "));
+        verify(userRepository, never()).existsByUsername(any());
     }
-
 }

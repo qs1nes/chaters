@@ -1,18 +1,13 @@
 package com.example.userservice.service;
 
-import com.example.userservice.api.dto.UserRequestDTO;
-import com.example.userservice.api.dto.UserResponseDTO;
-import com.example.userservice.api.factories.UserRequestFactory;
-import com.example.userservice.api.factories.UserResponseFactory;
 import com.example.userservice.store.entity.UserEntity;
 import com.example.userservice.store.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -23,96 +18,77 @@ import java.util.Optional;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UserService {
+
     UserRepository userRepository;
-    UserRequestFactory userRequestFactory;
-    UserResponseFactory userResponseFactory;
 
-
-    public Optional<UserEntity> findByUserName(String userName){
-        log.info("Method to finding user by userName");
-        if(userName == null || userName.trim().isEmpty()){
-            log.error("Username is null or empty");
-            throw new IllegalArgumentException("Username cannot be null or empty");
+    public Optional<UserEntity> findByUserName(String userName) {
+        if (userName == null || userName.trim().isEmpty()) {
+            log.info("Username is null or empty");
+            throw new IllegalArgumentException("Username is null or empty");
         }
-        log.info("Finding user by userName {}", userName);
-        return userRepository.findByUsername(userName);
+
+        UserEntity user = userRepository.findByUsername(userName)
+                .orElseThrow(() -> {
+                    log.info("Username not found in findByUserName");
+                    return new UsernameNotFoundException("Username not found");
+                });
+
+        log.info("Finding user by username: {}", userName);
+        return Optional.of(user);
     }
+
+
 
     public Optional<UserEntity> findByUserId(Long id){
-        log.info("Method to finding user by userId");
-        if (id == null) {
-            log.error("User ID is null");
-            throw new IllegalArgumentException("User ID cannot be null");
+        if (id == null || id <= 0) {
+            log.info("Id is null or empty in findByUserId");
+            throw new IllegalArgumentException("User ID cannot be null or less than 1");
         }
-        return userRepository.findById(id);
+
+        UserEntity user = userRepository.findById(id)
+                        .orElseThrow(() -> {
+                            log.info("User not found in findByUserId");
+                            return new UsernameNotFoundException("User not found");
+                        });
+        log.info("Finding user by id: {}", id);
+        return Optional.of(user);
     }
 
-
-    public void deleteUser(Long id){
-        log.info("Method to deleting user by userId ");
-        if (!userRepository.existsById(id)) {
-            log.error("User with id {} does not exist", id);
-            throw new IllegalArgumentException("User not found");
-        }
+    public void deleteUser(Long id) {
         if (id == null || id <= 0) {
-            log.error("User id is null or invalid: {}", id);
-            throw new IllegalArgumentException("User id cannot be null or empty");
+            log.info("Id is null or empty in deleteUser");
+            throw new IllegalArgumentException("User ID cannot be null or less than 1");
         }
-        log.info("Deleting user by userId {}", id);
+        if (!userRepository.existsById(id)) {
+            log.info("User not found");
+            throw new IllegalArgumentException("User with id " + id + " not found");
+        }
         userRepository.deleteById(id);
+        log.info("deleteUser: user with id={} successfully deleted", id);
+        log.debug("deleteUser END");
     }
 
     public boolean existsByEmail(String email) {
-        log.info("Checking if user with email {}", email);
         if (email == null || email.trim().isEmpty()) {
-            log.error("Email is null or empty");
+            log.info("Email is null or empty in existsByEmail");
             throw new IllegalArgumentException("Email cannot be null or empty");
         }
-
-        return userRepository.existsByEmail(email);
+        boolean exists = userRepository.existsByEmail(email);
+        log.info("existsByEmail: email={} exists={}", email, exists);
+        log.debug("existsByEmail END");
+        return exists;
     }
+
 
     public boolean existsByUsername(String username) {
-        log.info("Checking if user with username {}", username);
-
         if (username == null || username.trim().isEmpty()) {
-            log.error("Username is null or empty");
+            log.info("Username is null or empty in existsByUsername");
             throw new IllegalArgumentException("Username cannot be null or empty");
         }
-
-        return userRepository.existsByUsername(username);
+        log.info("Checking if user exists by username: {}", username);
+        boolean exists = userRepository.existsByUsername(username);
+        log.info("existsByUsername: username={} exists={}", username, exists);
+        log.debug("existsByUsername END");
+        return exists;
     }
-
-
-
-    //    public UserResponseDTO createUser(UserRequestDTO userRequestDTO){
-//        if(userRepository.findByUsername(userRequestDTO.getUsername()).isPresent()){
-//            throw new IllegalArgumentException("Username already exists");
-//        }
-//
-//        UserEntity userEntity = userRequestFactory.toUserEntity(userRequestDTO);
-//
-//        userEntity = userRepository.save(userEntity);
-//
-//        return userResponseFactory.toUserResponseDTO(userEntity);
-//    }
-
-//    public UserResponseDTO updateUser(Long id, UserRequestDTO userRequestDTO) {
-//        UserEntity userEntity = userRepository.findById(id)
-//                .orElseThrow(() -> new IllegalArgumentException("User not found"));
-//
-//        if (userRequestDTO.getUsername() != null) {
-//            userEntity.setUsername(userRequestDTO.getUsername());
-//        }
-//        if (userRequestDTO.getEmail() != null) {
-//            userEntity.setEmail(userRequestDTO.getEmail());
-//        }
-//        if (userRequestDTO.getAvatarUrl() != null) {
-//            userEntity.setAvatarUrl(userRequestDTO.getAvatarUrl());
-//        }
-//
-//        userEntity = userRepository.save(userEntity);
-//
-//        return userResponseFactory.toUserResponseDTO(userEntity);
-//    }
 }

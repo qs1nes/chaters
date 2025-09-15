@@ -182,7 +182,4 @@ public class FollowersService {
         log.info("UserId={} successfully unfollowed userId={}", followerId, userId);
         followersRepository.delete(relation);
     }
-
-
-
 }

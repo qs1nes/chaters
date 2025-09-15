@@ -9,6 +9,8 @@ import org.springframework.context.annotation.Configuration;
 
 import javax.crypto.SecretKey;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.stereotype.Component;
+
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -18,7 +20,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Slf4j
-@Configuration
+@Component
 public class JwtUtil {
 
     @Value("${jwt.secret}")
