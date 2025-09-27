@@ -39,15 +39,30 @@ jobs:
           path: target/*.jar
 
 #Run Tests
-jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - name
+      - name: Chekout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{env.JAVA_VERSION}}
+
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-
+
+      - name: Build and run tests
+        run: mvn -B clean verify
 
 
-#      - name: Build and run tests
-#        run: mvn -B clean verify
 #різні job
 #git flow
 #всі OS
