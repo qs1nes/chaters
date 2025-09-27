@@ -4,30 +4,29 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
 
 jobs:
   # Build Job
   build:
     runs-on: ubuntu-latest
-    env:
-      JAVA_VERSION: 21
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: ${{ env.JAVA_VERSION }}
+          java-version: 21
 
       - name: Cache Maven dependencies
         uses: actions/cache@v4
         with:
           path: ~/.m2/repository
-          key: maven-${{ hashFiles('**/pom.xml') }}
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
-            maven-
+            maven-${{ runner.os }}-
 
       - name: Build JAR (skip tests)
         run: mvn -B clean package -DskipTests
@@ -36,7 +35,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: messenger-jar
-          path: target/*.jar
+          path: UserService/target/*.jar
 
   # Test Job
   test:
@@ -45,7 +44,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        java: [17, 21]
+        java: [17, 21, 22]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -60,9 +59,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.m2/repository
-          key: maven-${{ hashFiles('**/pom.xml') }}
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
-            maven-
+            maven-${{ runner.os }}-
 
       - name: Run Tests
-        run: mvn -B verify
+        run: mvn -B verify -Djava.version=${{ matrix.java }}
