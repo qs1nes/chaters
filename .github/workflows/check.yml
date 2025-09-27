@@ -6,13 +6,12 @@ on:
   pull_request:
 
 env:
- JAVA_VERSION: 21
+  JAVA_VERSIONS: [17, 21, 22]
 
-#Build JAR file
 jobs:
+  # ================= Build Job =================
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -21,35 +20,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: ${{env.JAVA_VERSION}}
-
-      - name: Cache Maven
-        uses: actions/cache@v4
-        with:
-            path: ~/.m2/repository
-            key: maven-${{ hashFiles('**/pom.xml') }}
-
-      - name: Build JAR
-        run: mvn -B clean package -DskipTest
-
-      - name: Upload JAR artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: messenger-jar
-          path: target/*.jar
-
-#Run Tests
-  build-test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Chekout source
-        uses: actions/checkout@v4
-
-      - name: Set up JDK
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: ${{env.JAVA_VERSION}}
+          java-version: 21
 
       - name: Cache Maven dependencies
         uses: actions/cache@v4
@@ -59,12 +30,40 @@ jobs:
           restore-keys: |
             maven-
 
-      - name: Build and run tests
-        run: mvn -B clean verify
+      - name: Build JAR (skip tests)
+        run: mvn -B clean package -DskipTests
 
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: messenger-jar
+          path: target/*.jar
 
-#різні job
-#git flow
-#всі OS
-#TDD(test driven development)
-#test on different version Java
+  # ================= Test Job =================
+  test:
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        java: [17, 21, 22]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: ${{ matrix.java }}
+
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-
+
+      - name: Run Tests
+        run: mvn -B verify
