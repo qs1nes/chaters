@@ -3,7 +3,6 @@ package com.example.userservice.controller;
 import com.example.userservice.api.dto.UserResponseDTO;
 import com.example.userservice.api.factories.UserResponseFactory;
 import com.example.userservice.service.UserService;
-import com.example.userservice.store.entity.UserEntity;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -24,7 +23,7 @@ public class UserController {
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/username/{username}")
-    public ResponseEntity<UserResponseDTO> findByUserName(@PathVariable String username) {
+    public ResponseEntity<UserResponseDTO> findByUserName(@PathVariable("username") String username) {
         log.info("GET /users/username/{} — START", username);
         ResponseEntity<UserResponseDTO> response = userService.findByUserName(username)
                 .map(userResponseFactory::toUserResponseDTO)
@@ -39,7 +38,7 @@ public class UserController {
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/id/{id}")
-    public ResponseEntity<UserResponseDTO> findByUserId(@PathVariable Long id) {
+    public ResponseEntity<UserResponseDTO> findByUserId(@PathVariable("id") Long id) {
         log.info("GET /users/id/{} — START", id);
         ResponseEntity<UserResponseDTO> response = userService.findByUserId(id)
                 .map(userResponseFactory::toUserResponseDTO)
@@ -54,7 +53,7 @@ public class UserController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/id/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteUser(@PathVariable("id") Long id) {
         log.info("DELETE /users/id/{} — START", id);
         userService.deleteUser(id);
         log.info("DELETE /users/id/{} — user deleted successfully", id);
@@ -63,8 +62,8 @@ public class UserController {
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/exists/email")
-    public ResponseEntity<Boolean> existsByEmail(@RequestParam String email) {
-        log.info(" GET /users/exists/email?email={} — START", email);
+    public ResponseEntity<Boolean> existsByEmail(@RequestParam("email") String email) {
+        log.info("GET /users/exists/email?email={} — START", email);
         boolean exists = userService.existsByEmail(email);
         log.info("GET /users/exists/email — END, email={}, exists={}", email, exists);
         return ResponseEntity.ok(exists);
@@ -72,7 +71,7 @@ public class UserController {
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/exists/username")
-    public ResponseEntity<Boolean> existsByUsername(@RequestParam String username) {
+    public ResponseEntity<Boolean> existsByUsername(@RequestParam("username") String username) {
         log.info("GET /users/exists/username?username={} — START", username);
         boolean exists = userService.existsByUsername(username);
         log.info("GET /users/exists/username — END, username={}, exists={}", username, exists);

@@ -1,564 +1,199 @@
-<<<<<<< HEAD
-2025-09-26 21:04:56 INFO  c.e.u.c.FollowerControllerTest - Starting FollowerControllerTest using Java 22.0.1 with PID 12280 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:04:56 INFO  c.e.u.c.FollowerControllerTest - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:04:58 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2025-09-26 21:04:58 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+2025-09-29 21:39:43 INFO  c.e.u.c.FollowerControllerTest - Starting FollowerControllerTest using Java 22.0.1 with PID 592 (started by artem in D:\IDEA\friendly _chat\UserService)
+2025-09-29 21:39:43 INFO  c.e.u.c.FollowerControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-29 21:39:46 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-09-29 21:39:46 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
 
-Using generated security password: 42819b85-59f7-4d9f-8cf1-9f78904ef014
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2025-09-26 21:04:58 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2025-09-26 21:04:59 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
-2025-09-26 21:04:59 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
-2025-09-26 21:04:59 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
-2025-09-26 21:04:59 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
-2025-09-26 21:04:59 INFO  c.e.u.c.FollowerControllerTest - Started FollowerControllerTest in 2.899 seconds (process running for 3.93)
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@77d959f1]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers/exists/1
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers/exists/1
-2025-09-26 21:04:59 INFO  c.e.u.controller.FollowerController - existsByUserAndFollower(1, 1)
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@c1386b4]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Securing DELETE /users/1/followers/2
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Secured DELETE /users/1/followers/2
-2025-09-26 21:04:59 INFO  c.e.u.controller.FollowerController - unfollow(1, 2)
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@36453773]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers/following
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers/following
-2025-09-26 21:04:59 INFO  c.e.u.controller.FollowerController - getFollowing(1)
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@6949cead]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Securing POST /users/1/followers/2
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Secured POST /users/1/followers/2
-2025-09-26 21:04:59 INFO  c.e.u.controller.FollowerController - follow(1, 2)
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@146db8a6]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers
-2025-09-26 21:04:59 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:04:59 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers
-2025-09-26 21:04:59 INFO  c.e.u.controller.FollowerController - getAllFollowers for(1)
-2025-09-26 21:04:59 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.controller.RegistrationControllerTest]: RegistrationControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:04:59 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.controller.RegistrationControllerTest
-2025-09-26 21:04:59 INFO  c.e.u.c.RegistrationControllerTest - Starting RegistrationControllerTest using Java 22.0.1 with PID 12280 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:04:59 INFO  c.e.u.c.RegistrationControllerTest - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:05:00 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2025-09-26 21:05:00 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
-
-Using generated security password: b0dd20f8-686d-47eb-88ef-4f147cd263be
+Using generated security password: 01eda2e4-2fc7-4e22-9ace-dd1e8cfc48b5
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2025-09-26 21:05:00 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2025-09-26 21:05:00 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
-2025-09-26 21:05:00 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
-2025-09-26 21:05:00 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
-2025-09-26 21:05:00 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
-2025-09-26 21:05:00 INFO  c.e.u.c.RegistrationControllerTest - Started RegistrationControllerTest in 0.672 seconds (process running for 4.995)
-2025-09-26 21:05:00 INFO  c.e.u.c.RegistrationController - Registration attempt for username: testuser
-2025-09-26 21:05:00 INFO  c.e.u.c.RegistrationController - User created successfully: testuser
-2025-09-26 21:05:00 INFO  c.e.u.c.RegistrationController - Login attempt for username: testuser
-2025-09-26 21:05:00 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.controller.UserControllerTest]: UserControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:05:00 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.controller.UserControllerTest
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserControllerTest - Starting UserControllerTest using Java 22.0.1 with PID 12280 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserControllerTest - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:05:00 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2025-09-26 21:05:00 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+2025-09-29 21:39:46 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-09-29 21:39:46 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-09-29 21:39:47 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-29 21:39:47 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-29 21:39:47 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2025-09-29 21:39:47 INFO  c.e.u.c.FollowerControllerTest - Started FollowerControllerTest in 4.105 seconds (process running for 5.991)
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@7b2d58e6]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers/exists/1
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers/exists/1
+2025-09-29 21:39:47 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.Long] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@7e94de5f]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Securing DELETE /users/1/followers/2
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Secured DELETE /users/1/followers/2
+2025-09-29 21:39:47 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.Long] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@bea5941]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers/following
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers/following
+2025-09-29 21:39:47 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.Long] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@2759749]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Securing POST /users/1/followers/2
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Secured POST /users/1/followers/2
+2025-09-29 21:39:47 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.Long] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@2cebf82f]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers
+2025-09-29 21:39:47 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:39:47 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers
+2025-09-29 21:39:47 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.Long] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:45:09 INFO  c.e.u.c.FollowerControllerTest - Starting FollowerControllerTest using Java 22.0.1 with PID 10300 (started by artem in D:\IDEA\friendly _chat\UserService)
+2025-09-29 21:45:09 INFO  c.e.u.c.FollowerControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-29 21:45:11 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-09-29 21:45:11 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
 
-Using generated security password: 485f1cd7-1371-4df3-aa94-6ad7a6a3fe4a
-
-This generated password is for development use only. Your security configuration must be updated before running your application in production.
-
-2025-09-26 21:05:00 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2025-09-26 21:05:00 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
-2025-09-26 21:05:00 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
-2025-09-26 21:05:00 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
-2025-09-26 21:05:00 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserControllerTest - Started UserControllerTest in 0.355 seconds (process running for 5.446)
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]] to HttpSession [org.springframework.mock.web.MockHttpSession@220d7eb7]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Securing DELETE /users/id/10
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Secured DELETE /users/id/10
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - DELETE /users/id/10 — START
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - DELETE /users/id/10 — user deleted successfully
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@5fb0a09e]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/exists/email
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/exists/email
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController -  GET /users/exists/email?email=test@example.com — START
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - GET /users/exists/email — END, email=test@example.com, exists=true
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]] to HttpSession [org.springframework.mock.web.MockHttpSession@4767be27]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/exists/username
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/exists/username
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - GET /users/exists/username?username=johnny — START
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - GET /users/exists/username — END, username=johnny, exists=false
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@642b71d6]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/username/testuser
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/username/testuser
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - GET /users/username/testuser — START
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - GET /users/username/testuser — END, status=200 OK
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@1f2d0ca2]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/id/5
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/id/5
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - GET /users/id/5 — START
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - GET /users/id/5 — END, status=200 OK
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@2b69ff13]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/username/nouser
-2025-09-26 21:05:00 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:05:00 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/username/nouser
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - GET /users/username/nouser — START
-2025-09-26 21:05:00 WARN  c.e.u.controller.UserController - User with username 'nouser' not found
-2025-09-26 21:05:00 INFO  c.e.u.controller.UserController - GET /users/username/nouser — END, status=404 NOT_FOUND
-2025-09-26 21:05:00 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.repository.FollowersRepositoryTest]: FollowersRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:05:00 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.repository.FollowersRepositoryTest
-2025-09-26 21:05:00 INFO  c.e.u.r.FollowersRepositoryTest - Starting FollowersRepositoryTest using Java 22.0.1 with PID 12280 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:05:00 INFO  c.e.u.r.FollowersRepositoryTest - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:05:01 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-09-26 21:05:01 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 46 ms. Found 3 JPA repository interfaces.
-2025-09-26 21:05:01 INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-09-26 21:05:01 INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.22.Final
-2025-09-26 21:05:01 INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-09-26 21:05:01 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-09-26 21:05:01 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2025-09-26 21:05:01 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@73e21fb5
-2025-09-26 21:05:01 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2025-09-26 21:05:01 WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-09-26 21:05:01 INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
-=======
-2025-09-26 20:22:19 INFO  c.e.u.UserServiceApplicationTests - Starting UserServiceApplicationTests using Java 22.0.1 with PID 9228 (started by artem in D:\IDEA\friendly _chat\UserService)
-2025-09-26 20:22:19 INFO  c.e.u.UserServiceApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 20:22:20 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-09-26 20:22:21 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 65 ms. Found 3 JPA repository interfaces.
-2025-09-26 20:22:21 INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-09-26 20:22:21 INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.22.Final
-2025-09-26 20:22:21 INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-09-26 20:22:22 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-09-26 20:22:22 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2025-09-26 20:22:22 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@465d1345
-2025-09-26 20:22:22 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2025-09-26 20:22:22 WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-09-26 20:22:22 INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
->>>>>>> 415d31d (fix ci)
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 8.0.41
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-<<<<<<< HEAD
-2025-09-26 21:05:02 INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-09-26 21:05:02 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 21:05:03 INFO  c.e.u.r.FollowersRepositoryTest - Started FollowersRepositoryTest in 2.242 seconds (process running for 7.852)
-2025-09-26 21:05:03 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.repository.RoleRepositoryTest]: RoleRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:05:03 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.repository.RoleRepositoryTest
-2025-09-26 21:05:03 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.repository.UserRepositoryTest]: UserRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:05:03 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.repository.UserRepositoryTest
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - Fetching if user have follow on userId=1
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - User not found with id:1 in getFollowing
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - Fetching if user have follow on userId=null
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - Invalid userId:null in getFollowing 
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - Fetching if user have follow on userId=-1
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - Invalid userId:-1 in getFollowing 
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - Fetching all followers for user by Id=null
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - Invalid userIdnull in getAllFollowers
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - Fetching all followers for user by Id=-1
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - Invalid userId-1 in getAllFollowers
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - UserId=2 attempts to follow userId=1
-2025-09-26 21:05:03 WARN  c.e.u.service.FollowersService - UserId=1 is already following this user
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - UserId=1 attempts to follow userId=1
-2025-09-26 21:05:03 WARN  c.e.u.service.FollowersService - UserId=1 tried to follow themselves
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - UserId=null attempts to follow userId=1
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - Invalid followerIdnull in follow
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - UserId=1 attempts to follow userId=-1
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - Invalid userId:-1 in follow
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - Checking if followerId=2 follows userId=1
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - Follower relation exists? true
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - UserId=null attempts to unfollow userId=1
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - Invalid followerIdnull in unfollow
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - UserId=1 attempts to unfollow userId=-1
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - Invalid userId:-1 in unfollow
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - UserId=2 attempts to unfollow userId=1
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - UserId=2 attempts to unfollow userId=1
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - UserId=2 successfully unfollowed userId=1
-2025-09-26 21:05:03 INFO  c.e.u.service.FollowersService - Fetching all followers for user by Id=1
-2025-09-26 21:05:03 ERROR c.e.u.service.FollowersService - User not found with id=1 in getALLFollowers
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - Fetching if user have follow on userId=1
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - UserId=1 follows on 2 users
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - Checking if followerId=null follows userId=1
-2025-09-26 21:05:04 ERROR c.e.u.service.FollowersService - Invalid followerIdnull in existsByUserAndFollower
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - Checking if followerId=1 follows userId=-1
-2025-09-26 21:05:04 ERROR c.e.u.service.FollowersService - Invalid userId-1 in existsByUserAndFollower
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - Checking if followerId=2 follows userId=1
-2025-09-26 21:05:04 ERROR c.e.u.service.FollowersService - User not found with id=1 in existsByUserAndFollower
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - Checking if followerId=2 follows userId=1
-2025-09-26 21:05:04 ERROR c.e.u.service.FollowersService - User not found with followerId=2 in existsByUserAndFollower
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - UserId=2 attempts to follow userId=1
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - UserId=2 successfully followed userId=1
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - Fetching all followers for user by Id=1
-2025-09-26 21:05:04 INFO  c.e.u.service.FollowersService - Found 2 followers for userId=1
-2025-09-26 21:05:04 INFO  c.e.u.service.UserDetailsServiceImpl - UserDetailsServiceImpl loadUserByUsername called
-2025-09-26 21:05:04 INFO  c.e.u.service.UserDetailsServiceImpl - User loaded successfully: testUser
-2025-09-26 21:05:04 INFO  c.e.u.service.UserDetailsServiceImpl - UserDetailsServiceImpl loadUserByUsername called
-2025-09-26 21:05:04 ERROR c.e.u.service.UserDetailsServiceImpl - User not found: testUser
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Id is null or empty in deleteUser
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Id is null or empty in deleteUser
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - deleteUser: user with id=1 successfully deleted
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Email is null or empty in existsByEmail
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Email is null or empty in existsByEmail
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - existsByEmail: email=test@example.com exists=true
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Username is null or empty in existsByUsername
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Username is null or empty in existsByUsername
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Checking if user exists by username: testuser
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - existsByUsername: username=testuser exists=true
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Username is null or empty
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Username is null or empty
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - User not found
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Id is null or empty in findByUserId
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Id is null or empty in findByUserId
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Finding user by username: testuser
-2025-09-26 21:05:04 INFO  c.e.userservice.service.UserService - Finding user by id: 1
-2025-09-26 21:05:04 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.UserServiceApplicationTests]: UserServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:05:04 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.UserServiceApplicationTests
-2025-09-26 21:05:04 INFO  c.e.u.UserServiceApplicationTests - Starting UserServiceApplicationTests using Java 22.0.1 with PID 12280 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:05:04 INFO  c.e.u.UserServiceApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:05:04 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-09-26 21:05:04 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 15 ms. Found 3 JPA repository interfaces.
-2025-09-26 21:05:04 INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-09-26 21:05:04 INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-09-26 21:05:04 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-09-26 21:05:04 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
-2025-09-26 21:05:04 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3506d61e
-2025-09-26 21:05:04 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
-2025-09-26 21:05:04 WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-09-26 21:05:04 INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
-	Database driver: undefined/unknown
-	Database version: 8.0.41
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2025-09-26 21:05:04 INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-09-26 21:05:04 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 21:05:04 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
-2025-09-26 21:05:04 WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-09-26 21:05:05 INFO  c.e.u.config.SecurityConfig - Configuring SecurityFilterChain...
-2025-09-26 21:05:05 INFO  c.e.u.config.SecurityConfig - Security Filter Chain Initialized
-2025-09-26 21:05:05 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
-2025-09-26 21:05:05 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2025-09-26 21:05:05 WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
-2025-09-26 21:05:05 INFO  c.e.u.UserServiceApplicationTests - Started UserServiceApplicationTests in 1.247 seconds (process running for 10.132)
-2025-09-26 21:05:05 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 21:05:05 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2025-09-26 21:05:05 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2025-09-26 21:05:05 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 21:05:05 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
-2025-09-26 21:05:05 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
-2025-09-26 21:08:34 INFO  c.e.u.c.FollowerControllerTest - Starting FollowerControllerTest using Java 22.0.1 with PID 9516 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:08:34 INFO  c.e.u.c.FollowerControllerTest - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:08:36 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2025-09-26 21:08:36 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
-
-Using generated security password: 03891ec0-b735-4c96-bd57-878ac0a14abc
+Using generated security password: c6d38757-d28d-4177-af4c-e231770d2fb3
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2025-09-26 21:08:36 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2025-09-26 21:08:36 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
-2025-09-26 21:08:36 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
-2025-09-26 21:08:36 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
-2025-09-26 21:08:36 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 3 ms
-2025-09-26 21:08:36 INFO  c.e.u.c.FollowerControllerTest - Started FollowerControllerTest in 2.908 seconds (process running for 4.052)
-2025-09-26 21:08:36 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:36 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@29bd056a]
-2025-09-26 21:08:36 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers/exists/1
-2025-09-26 21:08:36 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:08:36 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers/exists/1
-2025-09-26 21:08:36 INFO  c.e.u.controller.FollowerController - existsByUserAndFollower(1, 1)
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@78d61f17]
-2025-09-26 21:08:37 DEBUG o.s.security.web.FilterChainProxy - Securing DELETE /users/1/followers/2
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:08:37 DEBUG o.s.security.web.FilterChainProxy - Secured DELETE /users/1/followers/2
-2025-09-26 21:08:37 INFO  c.e.u.controller.FollowerController - unfollow(1, 2)
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@1136122a]
-2025-09-26 21:08:37 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers/following
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:08:37 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers/following
-2025-09-26 21:08:37 INFO  c.e.u.controller.FollowerController - getFollowing(1)
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@5fa9247b]
-2025-09-26 21:08:37 DEBUG o.s.security.web.FilterChainProxy - Securing POST /users/1/followers/2
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:08:37 DEBUG o.s.security.web.FilterChainProxy - Secured POST /users/1/followers/2
-2025-09-26 21:08:37 INFO  c.e.u.controller.FollowerController - follow(1, 2)
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@1736273c]
-2025-09-26 21:08:37 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers
-2025-09-26 21:08:37 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:08:37 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers
-2025-09-26 21:08:37 INFO  c.e.u.controller.FollowerController - getAllFollowers for(1)
-2025-09-26 21:08:37 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.controller.RegistrationControllerTest]: RegistrationControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:08:37 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.controller.RegistrationControllerTest
-2025-09-26 21:08:37 INFO  c.e.u.c.RegistrationControllerTest - Starting RegistrationControllerTest using Java 22.0.1 with PID 9516 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:08:37 INFO  c.e.u.c.RegistrationControllerTest - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:08:38 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2025-09-26 21:08:38 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+2025-09-29 21:45:11 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-09-29 21:45:11 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-09-29 21:45:11 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-29 21:45:11 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-29 21:45:11 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-29 21:45:11 INFO  c.e.u.c.FollowerControllerTest - Started FollowerControllerTest in 2.47 seconds (process running for 3.795)
+2025-09-29 21:45:11 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:45:11 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@4bc21e34]
+2025-09-29 21:45:11 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers/exists/1
+2025-09-29 21:45:11 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:45:11 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers/exists/1
+2025-09-29 21:45:11 INFO  c.e.u.controller.FollowerController - existsByUserAndFollower(1, 1)
+2025-09-29 21:45:11 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:45:11 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@3d8bd881]
+2025-09-29 21:45:11 DEBUG o.s.security.web.FilterChainProxy - Securing DELETE /users/1/followers/2
+2025-09-29 21:45:11 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:45:11 DEBUG o.s.security.web.FilterChainProxy - Secured DELETE /users/1/followers/2
+2025-09-29 21:45:12 INFO  c.e.u.controller.FollowerController - unfollow(1, 2)
+2025-09-29 21:45:12 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:45:12 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@6d7bb5cc]
+2025-09-29 21:45:12 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers/following
+2025-09-29 21:45:12 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:45:12 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers/following
+2025-09-29 21:45:12 INFO  c.e.u.controller.FollowerController - getFollowing(1)
+2025-09-29 21:45:12 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:45:12 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@52a75c12]
+2025-09-29 21:45:12 DEBUG o.s.security.web.FilterChainProxy - Securing POST /users/1/followers/2
+2025-09-29 21:45:12 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:45:12 DEBUG o.s.security.web.FilterChainProxy - Secured POST /users/1/followers/2
+2025-09-29 21:45:12 INFO  c.e.u.controller.FollowerController - follow(1, 2)
+2025-09-29 21:45:12 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:45:12 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@81a8898]
+2025-09-29 21:45:12 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/1/followers
+2025-09-29 21:45:12 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:45:12 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/1/followers
+2025-09-29 21:45:12 INFO  c.e.u.controller.FollowerController - getAllFollowers for(1)
+2025-09-29 21:46:31 INFO  c.e.u.controller.UserControllerTest - Starting UserControllerTest using Java 22.0.1 with PID 9836 (started by artem in D:\IDEA\friendly _chat\UserService)
+2025-09-29 21:46:31 INFO  c.e.u.controller.UserControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-29 21:46:33 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-09-29 21:46:33 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
 
-Using generated security password: 00facb26-9ed0-4cfa-a23b-0ef87173e6a4
+Using generated security password: c6f71415-a34b-4ba8-a168-6a17bb9ec7de
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2025-09-26 21:08:38 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2025-09-26 21:08:38 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
-2025-09-26 21:08:38 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
-2025-09-26 21:08:38 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
-2025-09-26 21:08:38 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
-2025-09-26 21:08:38 INFO  c.e.u.c.RegistrationControllerTest - Started RegistrationControllerTest in 0.925 seconds (process running for 5.435)
-2025-09-26 21:08:38 INFO  c.e.u.c.RegistrationController - Registration attempt for username: testuser
-2025-09-26 21:08:38 INFO  c.e.u.c.RegistrationController - User created successfully: testuser
-2025-09-26 21:08:38 INFO  c.e.u.c.RegistrationController - Login attempt for username: testuser
-2025-09-26 21:08:38 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.controller.UserControllerTest]: UserControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:08:38 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.controller.UserControllerTest
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserControllerTest - Starting UserControllerTest using Java 22.0.1 with PID 9516 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserControllerTest - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:08:38 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2025-09-26 21:08:38 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+2025-09-29 21:46:33 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-09-29 21:46:33 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-09-29 21:46:33 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-29 21:46:33 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-29 21:46:33 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-29 21:46:33 INFO  c.e.u.controller.UserControllerTest - Started UserControllerTest in 2.54 seconds (process running for 4.01)
+2025-09-29 21:46:33 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:46:33 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]] to HttpSession [org.springframework.mock.web.MockHttpSession@5c1dd18]
+2025-09-29 21:46:33 DEBUG o.s.security.web.FilterChainProxy - Securing DELETE /users/id/10
+2025-09-29 21:46:33 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]
+2025-09-29 21:46:33 DEBUG o.s.security.web.FilterChainProxy - Secured DELETE /users/id/10
+2025-09-29 21:46:33 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.Long] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@4c02899]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/exists/email
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/exists/email
+2025-09-29 21:46:34 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.String] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]] to HttpSession [org.springframework.mock.web.MockHttpSession@4efe014f]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/exists/username
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/exists/username
+2025-09-29 21:46:34 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.String] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@6a7aa675]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/username/testuser
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/username/testuser
+2025-09-29 21:46:34 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.String] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@6c6919ff]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/id/5
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/id/5
+2025-09-29 21:46:34 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.Long] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@3063be68]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/username/nouser
+2025-09-29 21:46:34 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:46:34 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/username/nouser
+2025-09-29 21:46:34 WARN  c.e.u.e.GlobalExceptionHandler - Illegal argument: Name for argument of type [java.lang.String] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.
+2025-09-29 21:47:39 INFO  c.e.u.controller.UserControllerTest - Starting UserControllerTest using Java 22.0.1 with PID 1856 (started by artem in D:\IDEA\friendly _chat\UserService)
+2025-09-29 21:47:39 INFO  c.e.u.controller.UserControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-29 21:47:41 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-09-29 21:47:41 WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
 
-Using generated security password: 7a78a63a-d23e-45ce-9e15-424d949a85f6
+Using generated security password: 791feefa-8b96-40d0-97f5-40e866bbcbb1
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2025-09-26 21:08:38 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2025-09-26 21:08:38 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
-2025-09-26 21:08:38 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
-2025-09-26 21:08:38 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
-2025-09-26 21:08:38 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserControllerTest - Started UserControllerTest in 0.431 seconds (process running for 5.982)
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]] to HttpSession [org.springframework.mock.web.MockHttpSession@29088d3d]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Securing DELETE /users/id/10
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Secured DELETE /users/id/10
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - DELETE /users/id/10 — START
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - DELETE /users/id/10 — user deleted successfully
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@4ef0bc5b]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/exists/email
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/exists/email
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController -  GET /users/exists/email?email=test@example.com — START
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - GET /users/exists/email — END, email=test@example.com, exists=true
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]] to HttpSession [org.springframework.mock.web.MockHttpSession@7bf2e475]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/exists/username
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/exists/username
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - GET /users/exists/username?username=johnny — START
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - GET /users/exists/username — END, username=johnny, exists=false
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@53202b06]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/username/testuser
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/username/testuser
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - GET /users/username/testuser — START
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - GET /users/username/testuser — END, status=200 OK
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@285ac29]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/id/5
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/id/5
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - GET /users/id/5 — START
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - GET /users/id/5 — END, status=200 OK
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@796a7c9]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/username/nouser
-2025-09-26 21:08:38 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
-2025-09-26 21:08:38 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/username/nouser
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - GET /users/username/nouser — START
-2025-09-26 21:08:38 WARN  c.e.u.controller.UserController - User with username 'nouser' not found
-2025-09-26 21:08:38 INFO  c.e.u.controller.UserController - GET /users/username/nouser — END, status=404 NOT_FOUND
-2025-09-26 21:08:38 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.repository.FollowersRepositoryTest]: FollowersRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:08:38 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.repository.FollowersRepositoryTest
-2025-09-26 21:08:38 INFO  c.e.u.r.FollowersRepositoryTest - Starting FollowersRepositoryTest using Java 22.0.1 with PID 9516 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:08:38 INFO  c.e.u.r.FollowersRepositoryTest - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:08:39 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-09-26 21:08:39 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 56 ms. Found 3 JPA repository interfaces.
-2025-09-26 21:08:39 INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-09-26 21:08:39 INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.22.Final
-2025-09-26 21:08:39 INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-09-26 21:08:39 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-09-26 21:08:39 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2025-09-26 21:08:40 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1548dc37
-2025-09-26 21:08:40 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2025-09-26 21:08:40 WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-09-26 21:08:40 INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
-=======
-2025-09-26 20:22:23 INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-09-26 20:22:23 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 20:22:23 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
-2025-09-26 20:22:24 WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-09-26 20:22:24 INFO  c.e.u.config.SecurityConfig - Configuring SecurityFilterChain...
-2025-09-26 20:22:24 INFO  c.e.u.config.SecurityConfig - Security Filter Chain Initialized
-2025-09-26 20:22:24 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
-2025-09-26 20:22:24 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2025-09-26 20:22:24 WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
-2025-09-26 20:22:24 INFO  c.e.u.UserServiceApplicationTests - Started UserServiceApplicationTests in 5.476 seconds (process running for 7.041)
-2025-09-26 20:22:25 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 20:22:25 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2025-09-26 20:22:25 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2025-09-26 20:59:36 INFO  c.e.u.r.FollowersRepositoryTest - Starting FollowersRepositoryTest using Java 22.0.1 with PID 13512 (started by artem in D:\IDEA\friendly _chat\UserService)
-2025-09-26 20:59:36 INFO  c.e.u.r.FollowersRepositoryTest - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 20:59:37 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-09-26 20:59:37 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 76 ms. Found 3 JPA repository interfaces.
-2025-09-26 20:59:37 INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-09-26 20:59:38 INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.22.Final
-2025-09-26 20:59:38 INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-09-26 20:59:38 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-09-26 20:59:38 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2025-09-26 20:59:39 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7bfa1eb5
-2025-09-26 20:59:39 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2025-09-26 20:59:39 WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-09-26 20:59:39 INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
->>>>>>> 415d31d (fix ci)
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 8.0.41
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-<<<<<<< HEAD
-2025-09-26 21:08:40 INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-09-26 21:08:41 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 21:08:41 INFO  c.e.u.r.FollowersRepositoryTest - Started FollowersRepositoryTest in 2.388 seconds (process running for 8.54)
-2025-09-26 21:08:41 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.repository.RoleRepositoryTest]: RoleRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:08:41 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.repository.RoleRepositoryTest
-2025-09-26 21:08:41 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.repository.UserRepositoryTest]: UserRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:08:41 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.repository.UserRepositoryTest
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Fetching if user have follow on userId=1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - User not found with id:1 in getFollowing
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Fetching if user have follow on userId=null
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid userId:null in getFollowing 
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Fetching if user have follow on userId=-1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid userId:-1 in getFollowing 
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Fetching all followers for user by Id=null
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid userIdnull in getAllFollowers
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Fetching all followers for user by Id=-1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid userId-1 in getAllFollowers
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=2 attempts to follow userId=1
-2025-09-26 21:08:42 WARN  c.e.u.service.FollowersService - UserId=1 is already following this user
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=1 attempts to follow userId=1
-2025-09-26 21:08:42 WARN  c.e.u.service.FollowersService - UserId=1 tried to follow themselves
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=null attempts to follow userId=1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid followerIdnull in follow
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=1 attempts to follow userId=-1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid userId:-1 in follow
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Checking if followerId=2 follows userId=1
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Follower relation exists? true
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=null attempts to unfollow userId=1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid followerIdnull in unfollow
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=1 attempts to unfollow userId=-1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid userId:-1 in unfollow
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=2 attempts to unfollow userId=1
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=2 attempts to unfollow userId=1
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=2 successfully unfollowed userId=1
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Fetching all followers for user by Id=1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - User not found with id=1 in getALLFollowers
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Fetching if user have follow on userId=1
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=1 follows on 2 users
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Checking if followerId=null follows userId=1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid followerIdnull in existsByUserAndFollower
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Checking if followerId=1 follows userId=-1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - Invalid userId-1 in existsByUserAndFollower
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Checking if followerId=2 follows userId=1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - User not found with id=1 in existsByUserAndFollower
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Checking if followerId=2 follows userId=1
-2025-09-26 21:08:42 ERROR c.e.u.service.FollowersService - User not found with followerId=2 in existsByUserAndFollower
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=2 attempts to follow userId=1
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - UserId=2 successfully followed userId=1
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Fetching all followers for user by Id=1
-2025-09-26 21:08:42 INFO  c.e.u.service.FollowersService - Found 2 followers for userId=1
-2025-09-26 21:08:42 INFO  c.e.u.service.UserDetailsServiceImpl - UserDetailsServiceImpl loadUserByUsername called
-2025-09-26 21:08:42 INFO  c.e.u.service.UserDetailsServiceImpl - User loaded successfully: testUser
-2025-09-26 21:08:42 INFO  c.e.u.service.UserDetailsServiceImpl - UserDetailsServiceImpl loadUserByUsername called
-2025-09-26 21:08:42 ERROR c.e.u.service.UserDetailsServiceImpl - User not found: testUser
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Id is null or empty in deleteUser
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Id is null or empty in deleteUser
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - deleteUser: user with id=1 successfully deleted
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Email is null or empty in existsByEmail
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Email is null or empty in existsByEmail
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - existsByEmail: email=test@example.com exists=true
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Username is null or empty in existsByUsername
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Username is null or empty in existsByUsername
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Checking if user exists by username: testuser
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - existsByUsername: username=testuser exists=true
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Username is null or empty
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Username is null or empty
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - User not found
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Id is null or empty in findByUserId
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Id is null or empty in findByUserId
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Finding user by username: testuser
-2025-09-26 21:08:42 INFO  c.e.userservice.service.UserService - Finding user by id: 1
-2025-09-26 21:08:42 INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.userservice.UserServiceApplicationTests]: UserServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2025-09-26 21:08:42 INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.userservice.UserServiceApplication for test class com.example.userservice.UserServiceApplicationTests
-2025-09-26 21:08:42 INFO  c.e.u.UserServiceApplicationTests - Starting UserServiceApplicationTests using Java 22.0.1 with PID 9516 (started by artem in C:\Users\artem\IdeaProjects\friendly _chat\UserService)
-2025-09-26 21:08:42 INFO  c.e.u.UserServiceApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2025-09-26 21:08:42 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-09-26 21:08:42 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 15 ms. Found 3 JPA repository interfaces.
-2025-09-26 21:08:42 INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-09-26 21:08:42 INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2025-09-26 21:08:42 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-09-26 21:08:42 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
-2025-09-26 21:08:42 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@71d191d3
-2025-09-26 21:08:42 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
-2025-09-26 21:08:42 WARN  org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-09-26 21:08:42 INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
-	Database driver: undefined/unknown
-	Database version: 8.0.41
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-2025-09-26 21:08:42 INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-09-26 21:08:42 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 21:08:43 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
-2025-09-26 21:08:43 WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-09-26 21:08:43 INFO  c.e.u.config.SecurityConfig - Configuring SecurityFilterChain...
-2025-09-26 21:08:43 INFO  c.e.u.config.SecurityConfig - Security Filter Chain Initialized
-2025-09-26 21:08:43 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
-2025-09-26 21:08:43 INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2025-09-26 21:08:43 WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
-2025-09-26 21:08:43 INFO  c.e.u.UserServiceApplicationTests - Started UserServiceApplicationTests in 1.209 seconds (process running for 10.681)
-2025-09-26 21:08:43 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 21:08:43 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2025-09-26 21:08:43 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2025-09-26 21:08:43 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 21:08:43 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
-2025-09-26 21:08:43 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
-=======
-2025-09-26 20:59:40 INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-09-26 20:59:40 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 20:59:41 INFO  c.e.u.r.FollowersRepositoryTest - Started FollowersRepositoryTest in 5.931 seconds (process running for 7.387)
-2025-09-26 20:59:42 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-09-26 20:59:42 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2025-09-26 20:59:42 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
->>>>>>> 415d31d (fix ci)
+2025-09-29 21:47:41 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-09-29 21:47:41 DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-09-29 21:47:41 INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-29 21:47:41 INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-29 21:47:41 INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-29 21:47:41 INFO  c.e.u.controller.UserControllerTest - Started UserControllerTest in 2.579 seconds (process running for 3.84)
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]] to HttpSession [org.springframework.mock.web.MockHttpSession@bb6869a]
+2025-09-29 21:47:41 DEBUG o.s.security.web.FilterChainProxy - Securing DELETE /users/id/10
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]
+2025-09-29 21:47:41 DEBUG o.s.security.web.FilterChainProxy - Secured DELETE /users/id/10
+2025-09-29 21:47:41 INFO  c.e.u.controller.UserController - DELETE /users/id/10 — START
+2025-09-29 21:47:41 INFO  c.e.u.controller.UserController - DELETE /users/id/10 — user deleted successfully
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@49f50c8f]
+2025-09-29 21:47:41 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/exists/email
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:47:41 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/exists/email
+2025-09-29 21:47:41 INFO  c.e.u.controller.UserController - GET /users/exists/email?email=test@example.com — START
+2025-09-29 21:47:41 INFO  c.e.u.controller.UserController - GET /users/exists/email — END, email=test@example.com, exists=true
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]] to HttpSession [org.springframework.mock.web.MockHttpSession@29ea5e0]
+2025-09-29 21:47:41 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/exists/username
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_ADMIN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_ADMIN]]]
+2025-09-29 21:47:41 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/exists/username
+2025-09-29 21:47:41 INFO  c.e.u.controller.UserController - GET /users/exists/username?username=johnny — START
+2025-09-29 21:47:41 INFO  c.e.u.controller.UserController - GET /users/exists/username — END, username=johnny, exists=false
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@6d7556a8]
+2025-09-29 21:47:41 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/username/testuser
+2025-09-29 21:47:41 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:47:41 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/username/testuser
+2025-09-29 21:47:41 INFO  c.e.u.controller.UserController - GET /users/username/testuser — START
+2025-09-29 21:47:41 INFO  c.e.u.controller.UserController - GET /users/username/testuser — END, status=200 OK
+2025-09-29 21:47:42 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:47:42 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@44c27b8b]
+2025-09-29 21:47:42 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/id/5
+2025-09-29 21:47:42 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:47:42 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/id/5
+2025-09-29 21:47:42 INFO  c.e.u.controller.UserController - GET /users/id/5 — START
+2025-09-29 21:47:42 INFO  c.e.u.controller.UserController - GET /users/id/5 — END, status=200 OK
+2025-09-29 21:47:42 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Created HttpSession as SecurityContext is non-default
+2025-09-29 21:47:42 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Stored SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]] to HttpSession [org.springframework.mock.web.MockHttpSession@dd9de63]
+2025-09-29 21:47:42 DEBUG o.s.security.web.FilterChainProxy - Securing GET /users/username/nouser
+2025-09-29 21:47:42 DEBUG o.s.s.w.c.HttpSessionSecurityContextRepository - Retrieved SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=user, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]]
+2025-09-29 21:47:42 DEBUG o.s.security.web.FilterChainProxy - Secured GET /users/username/nouser
+2025-09-29 21:47:42 INFO  c.e.u.controller.UserController - GET /users/username/nouser — START
+2025-09-29 21:47:42 WARN  c.e.u.controller.UserController - User with username 'nouser' not found
+2025-09-29 21:47:42 INFO  c.e.u.controller.UserController - GET /users/username/nouser — END, status=404 NOT_FOUND

@@ -21,34 +21,39 @@ public class FollowerController {
 
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping
-    public List<FollowerResponseDTO> getAllFollowers(@PathVariable Long userId) {
+    public List<FollowerResponseDTO> getAllFollowers(@PathVariable("userId") Long userId) {
         log.info("getAllFollowers for({})", userId);
         return followersService.getAllFollowers(userId);
-
     }
+
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/exists/{followerId}")
-    public boolean existsByUserAndFollower(@PathVariable Long userId, @PathVariable Long followerId) {
+    public boolean existsByUserAndFollower(@PathVariable("userId") Long userId,
+                                           @PathVariable("followerId") Long followerId) {
         log.info("existsByUserAndFollower({}, {})", userId, followerId);
         return followersService.existsByUserAndFollower(userId, followerId);
     }
+
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/following")
-    public List<FollowerResponseDTO> getFollowing(@PathVariable Long userId) {
+    public List<FollowerResponseDTO> getFollowing(@PathVariable("userId") Long userId) {
         log.info("getFollowing({})", userId);
         return followersService.getFollowing(userId);
     }
+
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @PostMapping("/{followerId}")
-    public FollowerResponseDTO follow(@PathVariable Long userId, @PathVariable Long followerId) {
+    public FollowerResponseDTO follow(@PathVariable("userId") Long userId,
+                                      @PathVariable("followerId") Long followerId) {
         log.info("follow({}, {})", userId, followerId);
         return followersService.follow(followerId, userId);
     }
+
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @DeleteMapping("/{followerId}")
-    public void unfollow(@PathVariable Long userId, @PathVariable Long followerId) {
+    public void unfollow(@PathVariable("userId") Long userId,
+                         @PathVariable("followerId") Long followerId) {
         log.info("unfollow({}, {})", userId, followerId);
         followersService.unfollow(followerId, userId);
     }
 }
-
