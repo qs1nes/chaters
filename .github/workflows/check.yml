@@ -65,4 +65,5 @@ jobs:
             maven-${{ runner.os }}-
 
       - name: Run Tests
-        run: mvn -B verify -Djava.version=${{ matrix.java }}
+        run: mvn -B verify
+
