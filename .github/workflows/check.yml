@@ -37,6 +37,7 @@ jobs:
           name: messenger-jar
           path: UserService/target/*.jar
 
+
   # Test Job
   test:
     needs: build
