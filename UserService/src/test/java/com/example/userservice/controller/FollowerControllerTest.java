@@ -3,7 +3,6 @@ package com.example.userservice.controller;
 import com.example.userservice.api.dto.FollowerResponseDTO;
 import com.example.userservice.config.JwtAuthenticationFilter;
 import com.example.userservice.service.FollowersService;
-import com.example.userservice.store.entity.FollowersEntity;
 import com.example.userservice.util.JwtUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,9 +11,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
@@ -33,13 +33,13 @@ public class FollowerControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockitoBean
+    @MockBean
     private FollowersService followersService;
 
-    @MockitoBean
+    @MockBean
     private JwtUtil jwtUtil;
 
-    @MockitoBean
+    @MockBean
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
     private void mockJwtFilter() throws Exception {
