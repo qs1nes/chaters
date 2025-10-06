@@ -9,16 +9,5 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
-class UserServiceApplicationTests {
-    @Mock
-    private UserRepository userRepository;
-
-    @InjectMocks
-    private FollowersService followersService;
-
-    @Test
-    void exampleTest() {
-        // Тести без підняття повного контексту
-    }
-}
+class UserServiceApplicationTests { }
 
