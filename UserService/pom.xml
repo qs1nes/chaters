@@ -11,7 +11,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>UserService</artifactId>
+    <artifactId>user-service</artifactId>
     <name>UserService</name>
     <description>User Service for friendly_chat</description>
     <packaging>jar</packaging>

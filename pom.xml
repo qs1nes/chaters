@@ -99,5 +99,6 @@
 
     <modules>
         <module>UserService</module>
+        <module>auth-service</module>
     </modules>
 </project>
