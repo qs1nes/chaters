@@ -1,5 +1,6 @@
 package com.example.userservice.service;
 
+import com.example.userservice.api.dto.AuthResponseDto;
 import com.example.userservice.store.entity.UserEntity;
 import com.example.userservice.store.repository.UserRepository;
 import jakarta.transaction.Transactional;
@@ -20,6 +21,24 @@ import java.util.Optional;
 public class UserService {
 
     UserRepository userRepository;
+
+
+    public boolean saveDataFromAuthService(AuthResponseDto dto){
+        if(userRepository.existsByUsername(dto.getUsername()) || userRepository.existsByEmail(dto.getEmail())){
+            return false;
+        }
+
+        UserEntity user = UserEntity.builder()
+                .username(dto.getUsername())
+                .email(dto.getEmail())
+                .build();
+
+        userRepository.save(user);
+        return true;
+    }
+
+
+
 
     public Optional<UserEntity> findByUserName(String userName) {
         if (userName == null || userName.trim().isEmpty()) {
