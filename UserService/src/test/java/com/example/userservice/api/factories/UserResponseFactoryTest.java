@@ -27,7 +27,6 @@ class UserResponseFactoryTest {
                 .username("testUser")
                 .email("test@example.com")
                 .avatarUrl("avatar.png")
-                .passwordHash("secret")
                 .createdAt(createdAt)
                 .build();
 

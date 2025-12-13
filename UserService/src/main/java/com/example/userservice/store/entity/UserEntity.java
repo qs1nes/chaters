@@ -24,20 +24,11 @@ public class UserEntity {
     String username;
     @Column(nullable = false, unique = true)
     String email;
-    @Column(name = "password_hash", nullable = false)
-    String passwordHash;
     @Column(name = "avatar_url")
     private String avatarUrl;
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(
-            name = "user_roles",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "role_id")
-    )
-    private Set<Role> roles = new HashSet<>();
 
     @PrePersist
     public void prePersist() {
