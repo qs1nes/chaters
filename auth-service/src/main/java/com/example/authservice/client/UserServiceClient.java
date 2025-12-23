@@ -26,7 +26,7 @@ public class UserServiceClient {
         try {
             String url = userServiceUrl + "/users/exists/username?username=" + username;
             ResponseEntity<Boolean> response = restTemplate.getForEntity(url, Boolean.class);
-            return !response.getBody(); // true якщо НЕ існує
+            return !response.getBody();
         } catch (Exception e) {
             log.error("Failed to check username availability: {}", e.getMessage());
             return false;

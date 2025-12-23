@@ -33,20 +33,6 @@ public class AuthService {
     public ResponseEntity<AuthUserEntity> register(signUpDto dto) {
         validateRegistrationData(dto);
 
-        if (userRepository.existsByUsername(dto.getUsername())) {
-            throw new IllegalArgumentException("Username is already in use");
-        }
-        if (userRepository.existsByEmail(dto.getEmail())) {
-            throw new IllegalArgumentException("Email is already in use");
-        }
-
-        if (!userServiceClient.isUsernameAvailable(dto.getUsername())) {
-            throw new IllegalArgumentException("Username is already taken in user service");
-        }
-        if (!userServiceClient.isEmailAvailable(dto.getEmail())) {
-            throw new IllegalArgumentException("Email is already taken in user service");
-        }
-
         AuthRole userRole = roleRepository.findByRole("ROLE_USER")
                 .orElseGet(() -> roleRepository.save(
                         AuthRole.builder()
@@ -86,6 +72,20 @@ public class AuthService {
 
         if (!dto.getEmail().matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
             throw new IllegalArgumentException("Invalid email format");
+        }
+
+        if (userRepository.existsByUsername(dto.getUsername())) {
+            throw new IllegalArgumentException("Username is already in use");
+        }
+        if (userRepository.existsByEmail(dto.getEmail())) {
+            throw new IllegalArgumentException("Email is already in use");
+        }
+
+        if (!userServiceClient.isUsernameAvailable(dto.getUsername())) {
+            throw new IllegalArgumentException("Username is already taken in user service");
+        }
+        if (!userServiceClient.isEmailAvailable(dto.getEmail())) {
+            throw new IllegalArgumentException("Email is already taken in user service");
         }
     }
 
