@@ -1,5 +1,8 @@
 package com.example.authservice.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 @Data
@@ -7,7 +10,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 public class signUpDto {
-    private String username;
-    private String email;
-    private String password;
+    @NotBlank @Size(min = 3)private String username;
+    @Email private String email;
+    @Size(min = 6) private String password;
 }
