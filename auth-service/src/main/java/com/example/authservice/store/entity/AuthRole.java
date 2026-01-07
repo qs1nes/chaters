@@ -1,6 +1,7 @@
 package com.example.authservice.store.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -16,8 +17,10 @@ public class AuthRole {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
+    @NotBlank
     @Column(nullable = false, unique = true)
     String role;
+    @NotBlank
     @Column(nullable = false)
     String description;
 }

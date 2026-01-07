@@ -9,6 +9,7 @@ import java.util.Optional;
 @Repository
 public interface AuthUserRepository extends JpaRepository<AuthUserEntity, Long> {
     Optional<AuthUserEntity> findByUsername(String username);
+    Optional<AuthUserEntity> findByEmail(String email);
     boolean existsByUsername(String username);
     boolean existsByEmail(String email);
 }

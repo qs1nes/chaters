@@ -1,6 +1,7 @@
 package com.example.userservice.store.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -22,6 +23,7 @@ public class UserEntity {
     Long id;
     @Column(nullable = false, unique = true)
     String username;
+    @Email
     @Column(nullable = false, unique = true)
     String email;
     @Column(name = "avatar_url")

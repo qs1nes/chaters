@@ -1,6 +1,8 @@
 package com.example.authservice.store.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -21,11 +23,15 @@ public class AuthUserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
+    @NotBlank
     @Column(nullable = false, unique = true)
     String username;
+    @NotBlank
+    @Email
     @Column(nullable = false)
     String email;
     @Column(nullable = false)
+    @NotBlank
     String password;
     @Column(nullable = false)
     private LocalDateTime date;
