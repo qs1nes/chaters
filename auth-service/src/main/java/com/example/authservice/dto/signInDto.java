@@ -1,5 +1,7 @@
 package com.example.authservice.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 @Data
@@ -7,6 +9,6 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 public class signInDto {
-    private String username;
-    private String password;
+    @NotBlank @Size(min = 3) private String username;
+    @NotBlank @Size(min = 6) private String password;
 }
