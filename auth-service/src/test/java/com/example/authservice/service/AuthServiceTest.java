@@ -2,8 +2,8 @@ package com.example.authservice.service;
 
 import com.example.authservice.client.UserServiceClient;
 import com.example.authservice.dto.JwtResponse;
-import com.example.authservice.dto.signInDto;
-import com.example.authservice.dto.signUpDto;
+import com.example.authservice.dto.SignInDto;
+import com.example.authservice.dto.SignUpDto;
 import com.example.authservice.store.entity.AuthRole;
 import com.example.authservice.store.entity.AuthUserEntity;
 import com.example.authservice.store.repository.AuthRoleRepository;
@@ -45,7 +45,7 @@ public class AuthServiceTest {
 
     @Test
     void login_success() {
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artem");
         dto.setPassword("password123");
 
@@ -109,7 +109,7 @@ public class AuthServiceTest {
 
     @Test
     void login_fail() {
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artem");
         dto.setPassword("password123");
 
@@ -131,7 +131,7 @@ public class AuthServiceTest {
 
     @Test
     void password_not_match() {
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artem");
         dto.setPassword("password123");
 
@@ -166,7 +166,7 @@ public class AuthServiceTest {
 
     @Test
     void login_withNullUsername_shouldThrowException() {
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername(null);
         dto.setPassword("password123");
 
@@ -188,7 +188,7 @@ public class AuthServiceTest {
 
     @Test
     void login_withEmptyUsername_shouldThrowException() {
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("");
         dto.setPassword("password123");
 
@@ -210,7 +210,7 @@ public class AuthServiceTest {
 
     @Test
     void login_withEmptyUsernameAndPassword_shouldThrowException() {
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("");
         dto.setPassword("");
 
@@ -233,7 +233,7 @@ public class AuthServiceTest {
 
     @Test
     void register_success(){
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("artem");
         dto.setEmail("artem@gmail.com");
         dto.setPassword("password123");
@@ -286,7 +286,7 @@ public class AuthServiceTest {
 
     @Test
     void register_withNullUsername_shouldThrowException() {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername(null);
         dto.setEmail("artem@gmail.com");
         dto.setPassword("password123");
@@ -312,7 +312,7 @@ public class AuthServiceTest {
 
     @Test
     void register_withEmptyUsername_shouldThrowException() {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("");
         dto.setEmail("artem@gmail.com");
         dto.setPassword("password123");
@@ -337,7 +337,7 @@ public class AuthServiceTest {
 
     @Test
     void register_withShortPassword_shouldThrowException() {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("artem");
         dto.setEmail("artem@gmail.com");
         dto.setPassword("pass");
@@ -362,7 +362,7 @@ public class AuthServiceTest {
 
     @Test
     void register_withNotValidEmail_shouldThrowException() {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("artem");
         dto.setEmail("artem#$@gmail.com");
         dto.setPassword("password123");
@@ -387,7 +387,7 @@ public class AuthServiceTest {
 
     @Test
     void register_usernameAlreadyExists_shouldThrowException() {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("artem");
         dto.setEmail("artem@gmail.com");
         dto.setPassword("password123");
@@ -415,7 +415,7 @@ public class AuthServiceTest {
 
     @Test
     void register_emailAlreadyExists_shouldThrowException() {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("artem");
         dto.setEmail("artem@gmail.com");
         dto.setPassword("password123");

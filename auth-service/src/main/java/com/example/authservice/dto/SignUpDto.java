@@ -9,8 +9,8 @@ import lombok.*;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class signUpDto {
+public class SignUpDto {
     @NotBlank @Size(min = 3)private String username;
-    @Email private String email;
-    @Size(min = 6) private String password;
+    @Email(message = "Email should be valid") private String email;
+    @NotBlank @Size(min = 6) private String password;
 }

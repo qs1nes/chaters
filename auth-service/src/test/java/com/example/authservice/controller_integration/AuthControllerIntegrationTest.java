@@ -1,9 +1,8 @@
 package com.example.authservice.controller_integration;
 
 import com.example.authservice.client.UserServiceClient;
-import com.example.authservice.dto.JwtResponse;
-import com.example.authservice.dto.signInDto;
-import com.example.authservice.dto.signUpDto;
+import com.example.authservice.dto.SignInDto;
+import com.example.authservice.dto.SignUpDto;
 import com.example.authservice.store.entity.AuthUserEntity;
 import com.example.authservice.store.repository.AuthUserRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -14,21 +13,15 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.util.Arrays;
-import java.util.List;
-
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
-import static org.mockito.Mockito.times;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -69,7 +62,7 @@ class AuthControllerIntegrationTest {
 
     @Test
     void signup_success() throws Exception {
-        signUpDto userDto = new signUpDto();
+        SignUpDto userDto = new SignUpDto();
         userDto.setUsername("artem");
         userDto.setEmail("artem@gmail.com");
         userDto.setPassword("password123");
@@ -89,7 +82,7 @@ class AuthControllerIntegrationTest {
 
     @Test
     void signup_shouldRollback_whenExternalServiceFails() throws Exception {
-        signUpDto userDto = new signUpDto();
+        SignUpDto userDto = new SignUpDto();
         userDto.setUsername("artem");
         userDto.setEmail("artem@gmail.com");
         userDto.setPassword("password123");
@@ -111,7 +104,7 @@ class AuthControllerIntegrationTest {
 
     @Test
     void signup_shouldIsBadRequest_whenDataNotValid() throws Exception {
-        signUpDto userDto = new signUpDto();
+        SignUpDto userDto = new SignUpDto();
         userDto.setUsername("ty");
         userDto.setEmail("artem@gmail.com");
         userDto.setPassword("password123");
@@ -128,7 +121,7 @@ class AuthControllerIntegrationTest {
 
     @Test
     void signup_shouldReturnBadRequest_whenDataIsEmpty() throws Exception {
-        signUpDto userDto = new signUpDto();
+        SignUpDto userDto = new SignUpDto();
         userDto.setUsername("");
         userDto.setEmail("artem@gmail.com");
         userDto.setPassword("password123");
@@ -145,7 +138,7 @@ class AuthControllerIntegrationTest {
 
     @Test
     void signup_shouldReturnBadRequest_whenEmailIsInvalid() throws Exception {
-        signUpDto userDto = new signUpDto();
+        SignUpDto userDto = new SignUpDto();
         userDto.setUsername("artem");
         userDto.setEmail("artemgmail.com");
         userDto.setPassword("password123");
@@ -163,7 +156,7 @@ class AuthControllerIntegrationTest {
     void signup_shouldFail_whenUsernameExists() throws Exception {
         userRepository.saveAndFlush(AuthUserEntity.builder().username("artem").email("artem@gmail.com").password("Password123"). build());
 
-        signUpDto userDto = new signUpDto();
+        SignUpDto userDto = new SignUpDto();
         userDto.setUsername("artem");
         userDto.setEmail("artem@gmail.com");
         userDto.setPassword("password123");
@@ -186,7 +179,7 @@ class AuthControllerIntegrationTest {
                 .build();
         userRepository.saveAndFlush(user);
 
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artem");
         dto.setPassword(rawPassword);
 
@@ -212,7 +205,7 @@ class AuthControllerIntegrationTest {
                 .build();
         userRepository.saveAndFlush(user);
 
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artem");
         dto.setPassword(rawPassword2);
 
@@ -234,7 +227,7 @@ class AuthControllerIntegrationTest {
                 .build();
         userRepository.saveAndFlush(user);
 
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artemko");
         dto.setPassword(rawPassword);
 
@@ -257,7 +250,7 @@ class AuthControllerIntegrationTest {
                 .build();
         userRepository.saveAndFlush(user);
 
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("roleless");
         dto.setPassword(password);
 
@@ -280,7 +273,7 @@ class AuthControllerIntegrationTest {
                 .build();
         userRepository.saveAndFlush(user);
 
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("");
         dto.setPassword(rawPassword);
 
@@ -302,7 +295,7 @@ class AuthControllerIntegrationTest {
                 .build();
         userRepository.saveAndFlush(user);
 
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artem");
         dto.setPassword("");
 
@@ -335,7 +328,7 @@ class AuthControllerIntegrationTest {
                 .build();
         userRepository.saveAndFlush(user);
 
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("Artem");
         dto.setPassword(rawPassword);
 
@@ -357,7 +350,7 @@ class AuthControllerIntegrationTest {
                 .build();
         userRepository.saveAndFlush(user);
 
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artem");
         dto.setPassword("password123@");
 
