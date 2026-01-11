@@ -8,7 +8,7 @@ import lombok.*;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class signInDto {
+public class SignInDto {
     @NotBlank @Size(min = 3) private String username;
     @NotBlank @Size(min = 6) private String password;
 }

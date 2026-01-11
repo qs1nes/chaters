@@ -2,8 +2,8 @@ package com.example.authservice.service;
 
 import com.example.authservice.client.UserServiceClient;
 import com.example.authservice.dto.JwtResponse;
-import com.example.authservice.dto.signInDto;
-import com.example.authservice.dto.signUpDto;
+import com.example.authservice.dto.SignInDto;
+import com.example.authservice.dto.SignUpDto;
 import com.example.authservice.store.entity.AuthRole;
 import com.example.authservice.store.entity.AuthUserEntity;
 import com.example.authservice.store.repository.AuthRoleRepository;
@@ -30,7 +30,7 @@ public class AuthService {
     private final JwtUtil jwtUtil;
     private final UserServiceClient userServiceClient;
 
-    public ResponseEntity<AuthUserEntity> register(signUpDto dto) {
+    public ResponseEntity<AuthUserEntity> register(SignUpDto dto) {
         validateRegistrationData(dto);
 
         AuthRole userRole = roleRepository.findByRole("ROLE_USER")
@@ -59,7 +59,7 @@ public class AuthService {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);
     }
 
-    private void validateRegistrationData(signUpDto dto) {
+    private void validateRegistrationData(SignUpDto dto) {
         if (dto.getUsername() == null || dto.getUsername().trim().isEmpty()) {
             throw new IllegalArgumentException("Username cannot be null or empty");
         }
@@ -89,7 +89,7 @@ public class AuthService {
         }
     }
 
-    public ResponseEntity<JwtResponse> login(signInDto dto) {
+    public ResponseEntity<JwtResponse> login(SignInDto dto) {
         AuthUserEntity user = userRepository.findByUsername(dto.getUsername())
                 .orElseThrow(() -> new RuntimeException("Username not found"));
 

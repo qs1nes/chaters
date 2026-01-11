@@ -1,8 +1,8 @@
 package com.example.authservice.controller;
 
 import com.example.authservice.dto.JwtResponse;
-import com.example.authservice.dto.signInDto;
-import com.example.authservice.dto.signUpDto;
+import com.example.authservice.dto.SignInDto;
+import com.example.authservice.dto.SignUpDto;
 import com.example.authservice.service.AuthService;
 import com.example.authservice.store.entity.AuthUserEntity;
 import com.example.authservice.util.JwtUtil;
@@ -17,7 +17,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.web.client.HttpClientErrorException;
 
 import java.util.Arrays;
 import java.util.List;
@@ -49,7 +48,7 @@ public class AuthControllerTest {
 
     @Test
     void login_success() throws Exception {
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artem");
         dto.setPassword("password123");
 
@@ -61,7 +60,7 @@ public class AuthControllerTest {
                 roles
         );
 
-        when(authService.login(any(signInDto.class)))
+        when(authService.login(any(SignInDto.class)))
                 .thenReturn(ResponseEntity.ok(jwtResponse));
 
         mockMvc.perform(
@@ -76,12 +75,12 @@ public class AuthControllerTest {
                 .andExpect(jsonPath("$.email").value("artem@example.com"))
                 .andExpect(jsonPath("$.roles[0]").value("ROLE_USER"));
 
-        verify(authService, times(1)).login(any(signInDto.class));
+        verify(authService, times(1)).login(any(SignInDto.class));
     }
 
     @Test
     void login_wrongData_fail() throws Exception {
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("artem");
         dto.setPassword("wrong_password");
 
@@ -90,7 +89,7 @@ public class AuthControllerTest {
                 .status(HttpStatus.UNAUTHORIZED)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("Wrong data!")
-        ).when(authService).login(any(signInDto.class));
+        ).when(authService).login(any(SignInDto.class));
 
 
         mockMvc.perform(
@@ -101,12 +100,12 @@ public class AuthControllerTest {
         )
                 .andExpect(status().isUnauthorized())
                 .andExpect(content().string("Wrong data!"));
-        verify(authService, times(1)).login(any(signInDto.class));
+        verify(authService, times(1)).login(any(SignInDto.class));
     }
 
     @Test
     void login_userNotRegistered_returnsUnauthorized() throws Exception {
-        signInDto dto = new signInDto();
+        SignInDto dto = new SignInDto();
         dto.setUsername("unknown_user");
         dto.setPassword("password123");
 
@@ -114,7 +113,7 @@ public class AuthControllerTest {
                 .status(HttpStatus.UNAUTHORIZED)
                 .contentType(MediaType.TEXT_PLAIN)
                 .body("User not found"))
-                .when(authService).login(any(signInDto.class));
+                .when(authService).login(any(SignInDto.class));
 
         mockMvc.perform(
                         post("/api/auth/signin")
@@ -125,12 +124,12 @@ public class AuthControllerTest {
                 .andExpect(status().isUnauthorized())
                 .andExpect(content().string("User not found"));
 
-        verify(authService, times(1)).login(any(signInDto.class));
+        verify(authService, times(1)).login(any(SignInDto.class));
     }
 
     @Test
     void register_success() throws Exception {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("artem");
         dto.setEmail("artem@example.com");
         dto.setPassword("password123");
@@ -141,7 +140,7 @@ public class AuthControllerTest {
                 .email("artem@example.com")
                 .build();
 
-        when(authService.register(any(signUpDto.class)))
+        when(authService.register(any(SignUpDto.class)))
                 .thenReturn(ResponseEntity.status(HttpStatus.CREATED).body(savedUser));
 
         mockMvc.perform(
@@ -154,18 +153,18 @@ public class AuthControllerTest {
                 .andExpect(jsonPath("$.username").value("artem"))
                 .andExpect(jsonPath("$.email").value("artem@example.com"));
 
-        verify(authService, times(1)).register(any(signUpDto.class));
+        verify(authService, times(1)).register(any(SignUpDto.class));
     }
 
     @Test
     void register_usernameAlreadyInUse() throws Exception {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("artem");
         dto.setEmail("artem@example.com");
         dto.setPassword("password123");
 
         doThrow(new IllegalArgumentException("Username is already in use"))
-                .when(authService).register(any(signUpDto.class));
+                .when(authService).register(any(SignUpDto.class));
 
         mockMvc.perform(
                 post("/api/auth/signup")
@@ -176,12 +175,12 @@ public class AuthControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.messages[0]").value("Username is already in use"));
 
-        verify(authService, times(1)).register(any(signUpDto.class));
+        verify(authService, times(1)).register(any(SignUpDto.class));
     }
 
     @Test
     void register_blankFields_shouldFail() throws Exception {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("");
         dto.setEmail("artem@example.com");
         dto.setPassword("password123");
@@ -200,7 +199,7 @@ public class AuthControllerTest {
 
     @Test
     void register_incorrectEmailFormat() throws Exception {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("artem");
         dto.setEmail("not-an-email");
         dto.setPassword("password123");
@@ -218,7 +217,7 @@ public class AuthControllerTest {
 
     @Test
     void register_shortPassword() throws Exception {
-        signUpDto dto = new signUpDto();
+        SignUpDto dto = new SignUpDto();
         dto.setUsername("artem");
         dto.setEmail("artem@example.com");
         dto.setPassword("fa");
