@@ -36,7 +36,7 @@ public class AuthUserEntity {
     @Column(nullable = false)
     private LocalDateTime date;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.LAZY)
           @JoinTable(
                   name = "auth_user_roles",
                   joinColumns = @JoinColumn(name = "auth_user_id"),
