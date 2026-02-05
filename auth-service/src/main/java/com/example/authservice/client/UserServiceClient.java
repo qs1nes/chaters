@@ -11,7 +11,6 @@ import org.springframework.web.client.RestTemplate;
 
 
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class UserServiceClient {
@@ -28,7 +27,6 @@ public class UserServiceClient {
             ResponseEntity<Boolean> response = restTemplate.getForEntity(url, Boolean.class);
             return !response.getBody();
         } catch (Exception e) {
-            log.error("Failed to check username availability: {}", e.getMessage());
             return false;
         }
     }
@@ -39,7 +37,6 @@ public class UserServiceClient {
             ResponseEntity<Boolean> response = restTemplate.getForEntity(url, Boolean.class);
             return !response.getBody();
         } catch (Exception e) {
-            log.error("Failed to check email availability: {}", e.getMessage());
             return false;
         }
     }
@@ -58,7 +55,6 @@ public class UserServiceClient {
                 throw new RuntimeException("Failed to sync user data");
             }
         } catch (Exception e) {
-            log.error("Failed to send user data to UserService: {}", e.getMessage());
             throw new RuntimeException("User service synchronization failed", e);
         }
     }

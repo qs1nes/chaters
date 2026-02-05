@@ -1,4 +1,4 @@
-name: CI for UserService
+name: CI
 
 on:
   push:
