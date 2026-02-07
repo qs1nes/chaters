@@ -5,7 +5,7 @@ volumes:
 
 services:
   mysql_db:
-    image: mysql
+    image: mysql:8.0
     container_name: my_sql
     restart: always
     environment:
@@ -17,5 +17,53 @@ services:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    networks:
+      - chat-network
 
+  user-service:
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
+    container_name: user-service
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql_db:3306/friendly_chat
+      - SPRING_DATASOURCE_USERNAME=app_user
+      - SPRING_DATASOURCE_PASSWORD=app_pass
+      - JWT_SECRET=BXfPzZbD3K0m3QnI1V4Wl9sGJtR2pM8rSxYkN5oUbHjCzL2fVqD1eA7wYcX0zV5k
+    depends_on:
+      - mysql_db
+    networks:
+      - chat-network
 
+  auth-service:
+    build:
+      context: .
+      dockerfile: auth-service/Dockerfile
+    container_name: auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql_db:3306/friendly_chat
+      - SPRING_DATASOURCE_USERNAME=app_user
+      - SPRING_DATASOURCE_PASSWORD=app_pass
+      - JWT_SECRET=BXfPzZbD3K0m3QnI1V4Wl9sGJtR2pM8rSxYkN5oUbHjCzL2fVqD1eA7wYcX0zV5k
+    depends_on:
+      - mysql_db
+    networks:
+      - chat-network
+
+  spring-cloud-gateway:
+    build:
+      context: .
+      dockerfile: spring-cloud-gateway/Dockerfile
+    container_name: spring-cloud-gateway
+    ports:
+      - "8085:8085"
+    networks:
+      - chat-network
+
+networks:
+  chat-network:
+    driver: bridge
