@@ -103,7 +103,7 @@
     </build>
 
     <modules>
-        <module>UserService</module>
+        <module>user-service</module>
         <module>auth-service</module>
         <module>spring-cloud-gateway</module> </modules>
 </project>
