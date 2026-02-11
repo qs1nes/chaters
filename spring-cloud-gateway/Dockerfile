@@ -6,7 +6,7 @@ COPY spring-cloud-gateway/pom.xml /app/spring-cloud-gateway/
 COPY spring-cloud-gateway/src/ /app/spring-cloud-gateway/src
 
 WORKDIR /app/spring-cloud-gateway
-RUN mvn clean package -DskipTests
+RUN mvn clean package -Dmaven.test.skip=true
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app

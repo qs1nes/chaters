@@ -6,7 +6,7 @@ COPY user-service/pom.xml /app/user-service/
 COPY user-service/src/ /app/user-service/src
 
 WORKDIR /app/user-service
-RUN mvn clean package -DskipTests
+RUN mvn clean package -Dmaven.test.skip=true
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app

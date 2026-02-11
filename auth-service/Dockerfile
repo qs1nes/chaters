@@ -6,7 +6,7 @@ COPY auth-service/pom.xml /app/auth-service/
 COPY auth-service/src /app/auth-service/src
 
 WORKDIR /app/auth-service
-RUN mvn clean package -DskipTests
+RUN mvn clean package -Dmaven.test.skip=true
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app

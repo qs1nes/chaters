@@ -5,18 +5,25 @@ volumes:
 
 services:
   mysql_db:
-    image: mysql:8.0
+    image: mysql:8.0.33
     container_name: my_sql
     restart: always
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password --skip-name-resolve
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: friendly_chat
       MYSQL_USER: app_user
       MYSQL_PASSWORD: app_pass
     ports:
-      - "3307:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
+      - "3308:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
     networks:
       - chat-network
 
@@ -28,12 +35,15 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql_db:3306/friendly_chat
+      - SPRING_DATASOURCE_URL=jdbc:mysql://my_sql:3306/friendly_chat?allowPublicKeyRetrieval=true&useSSL=false&connectTimeout=10000
       - SPRING_DATASOURCE_USERNAME=app_user
       - SPRING_DATASOURCE_PASSWORD=app_pass
+      - SPRING_DATASOURCE_HIKARI_INITIALIZATION_FAIL_TIMEOUT=60000
       - JWT_SECRET=BXfPzZbD3K0m3QnI1V4Wl9sGJtR2pM8rSxYkN5oUbHjCzL2fVqD1eA7wYcX0zV5k
+    restart: on-failure
     depends_on:
-      - mysql_db
+      mysql_db:
+        condition: service_started
     networks:
       - chat-network
 
@@ -45,12 +55,15 @@ services:
     ports:
       - "8081:8081"
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql_db:3306/friendly_chat
+      - SPRING_DATASOURCE_URL=jdbc:mysql://my_sql:3306/friendly_chat?allowPublicKeyRetrieval=true&useSSL=false&connectTimeout=10000
       - SPRING_DATASOURCE_USERNAME=app_user
       - SPRING_DATASOURCE_PASSWORD=app_pass
+      - SPRING_DATASOURCE_HIKARI_INITIALIZATION_FAIL_TIMEOUT=60000
       - JWT_SECRET=BXfPzZbD3K0m3QnI1V4Wl9sGJtR2pM8rSxYkN5oUbHjCzL2fVqD1eA7wYcX0zV5k
+    restart: on-failure
     depends_on:
-      - mysql_db
+      mysql_db:
+        condition: service_started
     networks:
       - chat-network
 
@@ -61,6 +74,11 @@ services:
     container_name: spring-cloud-gateway
     ports:
       - "8085:8085"
+    depends_on:
+      user-service:
+        condition: service_started
+      auth-service:
+        condition: service_started
     networks:
       - chat-network
 
