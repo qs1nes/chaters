@@ -19,7 +19,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.HashSet;
 
 import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 
@@ -71,7 +73,9 @@ public class AdminControllerIntegrationTest {
         mockMvc.perform(
                 post("/api/admin/users/" + user.getId() + "/roles")
                         .param("roleName", "ROLE_MODERATOR")
+                        .with(csrf())
         )
+                .andDo(print())
                 .andExpect(status().isOk());
 
         AuthUserEntity updatedUser = userRepository.findById(user.getId()).orElseThrow();
