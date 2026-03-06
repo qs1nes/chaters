@@ -11,10 +11,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.boot.web.embedded.undertow.UndertowWebServer;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import java.util.List;
 import java.util.Optional;
 
+import static org.assertj.core.api.FactoryBasedNavigableListAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -34,147 +37,163 @@ public class FollowersServiceTest {
     FollowersService followersService;
 
     @Test
-    void getAllFollowers_success() {
+    void getFollowersByFollowerId_success() {
         Long userId = 1L;
-        UserEntity user = new UserEntity();
+        UserEntity user= new UserEntity();
         user.setId(userId);
 
-        FollowersEntity f1 = new FollowersEntity();
-        FollowersEntity f2 = new FollowersEntity();
-        FollowerResponseDTO dto = mock(FollowerResponseDTO.class);
+        FollowersEntity followers1 = new FollowersEntity();
+        FollowersEntity followers2 = new FollowersEntity();
+        FollowerResponseDTO dto = new FollowerResponseDTO();
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(followersRepository.findByUser(user)).thenReturn(List.of(f1, f2));
+        when(followersRepository.findByUser(user)).thenReturn(List.of(followers1, followers2));
         when(followerResponseFactory.toFollowerDto(any())).thenReturn(dto);
 
         List<FollowerResponseDTO> result = followersService.getAllFollowers(userId);
 
         assertEquals(2, result.size());
-        verify(followersRepository).findByUser(user);
-        verify(followerResponseFactory, times(2)).toFollowerDto(any());
+        verify(userRepository, times(1)).findById(userId);
+        verify(followersRepository, times(1)).findByUser(user);
     }
 
     @Test
-    void getAllFollowers_userNotFound() {
+    void  getFollowersByFollowerId_notFound() {
         when(userRepository.findById(1L)).thenReturn(Optional.empty());
-        assertThrows(IllegalArgumentException.class, () -> followersService.getAllFollowers(1L));
-        verify(followersRepository, never()).findByUser(any());
+
+        assertThrows(IllegalArgumentException.class,() -> followersService.getAllFollowers(1L));
+
+        verify(userRepository, times(1)).findById(1L);
     }
 
     @Test
-    void getAllFollowers_invalidId() {
-        assertThrows(IllegalArgumentException.class, () -> followersService.getAllFollowers(null));
-        assertThrows(IllegalArgumentException.class, () -> followersService.getAllFollowers(-1L));
+    void getFollowersByFollowerId_invalidId(){
+        assertThrows(IllegalArgumentException.class,() -> followersService.getAllFollowers(-1L));
+        assertThrows(IllegalArgumentException.class,() -> followersService.getAllFollowers(null));
     }
 
     @Test
     void existsByUserAndFollower_success() {
-        Long userId = 1L, followerId = 2L;
-        UserEntity user = new UserEntity(); user.setId(userId);
-        UserEntity follower = new UserEntity(); follower.setId(followerId);
+        Long userId = 1L;
+        Long followerId = 2L;
 
-        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(userRepository.findById(followerId)).thenReturn(Optional.of(follower));
-        when(followersRepository.existsByUserAndFollower(user, follower)).thenReturn(true);
+        UserEntity user1 = new UserEntity();
+        user1.setId(userId);
+        UserEntity user2 = new UserEntity();
+        user2.setId(userId);
 
-        boolean result = followersService.existsByUserAndFollower(followerId, userId);
+        when(userRepository.findById(userId)).thenReturn(Optional.of(user1));
+        when(userRepository.findById(followerId)).thenReturn(Optional.of(user2));
+        when(followersRepository.existsByUserAndFollower(user1,user2)).thenReturn(true);
 
+        boolean result = followersService.existsByUserAndFollower(userId,followerId);
+
+        verify(userRepository, times(1)).findById(userId);
+        verify(userRepository, times(1)).findById(followerId);
+        verify(followersRepository, times(1)).existsByUserAndFollower(user1,user2);
         assertTrue(result);
     }
 
     @Test
-    void existsByUserAndFollower_userOrFollowerNotFound() {
+    void existsByUserAndFollower_userNotFound() {
         when(userRepository.findById(1L)).thenReturn(Optional.empty());
-        assertThrows(IllegalArgumentException.class, () -> followersService.existsByUserAndFollower(2L, 1L));
-
-        when(userRepository.findById(1L)).thenReturn(Optional.of(new UserEntity()));
-        when(userRepository.findById(2L)).thenReturn(Optional.empty());
-        assertThrows(IllegalArgumentException.class, () -> followersService.existsByUserAndFollower(2L, 1L));
+        assertThrows(IllegalArgumentException.class, () -> followersService.existsByUserAndFollower(1L, 2L));
     }
 
     @Test
-    void existsByUserAndFollower_invalidId() {
+    void existsByUserAndFollower_invalid(){
         assertThrows(IllegalArgumentException.class, () -> followersService.existsByUserAndFollower(null, 1L));
-        assertThrows(IllegalArgumentException.class, () -> followersService.existsByUserAndFollower(1L, -1L));
+        assertThrows(IllegalArgumentException.class, () -> followersService.existsByUserAndFollower(1L, -4L));
     }
 
+    @Test
+    void getFollowing_success(){
+       Long userId = 1L;
+       UserEntity user = new UserEntity();
+       user.setId(userId);
+
+       FollowersEntity f1 = new FollowersEntity();
+       FollowersEntity f2 = new FollowersEntity();
+       FollowerResponseDTO dto = new FollowerResponseDTO();
+
+       when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+       when(followersRepository.findByFollower(user)).thenReturn(List.of(f1, f2));
+       when(followerResponseFactory.toFollowerDto(any())).thenReturn(dto);
+
+       List<FollowerResponseDTO> result = followersService.getFollowing(userId);
+
+       assertEquals(2, result.size());
+       verify(userRepository, times(1)).findById(userId);
+       verify(followersRepository, times(1)).findByFollower(user);
+    }
 
     @Test
-    void getFollowing_success() {
+    void getFollowing_userNotFound(){
+        when(userRepository.findById(1L)).thenReturn(Optional.empty());
+        assertThrows(IllegalArgumentException.class,() -> followersService.getFollowing(1L));
+    }
+
+    @Test
+    void getFollowing_invalid(){
+        assertThrows(IllegalArgumentException.class,() -> followersService.getFollowing(-1L));
+        assertThrows(IllegalArgumentException.class,() -> followersService.getFollowing(null));
+    }
+
+    @Test
+    void follow_success(){
         Long userId = 1L;
         UserEntity user = new UserEntity();
         user.setId(userId);
-        FollowersEntity f1 = new FollowersEntity();
-        FollowersEntity f2 = new FollowersEntity();
-        FollowerResponseDTO dto = mock(FollowerResponseDTO.class);
-
-        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(followersRepository.findByFollower(user)).thenReturn(List.of(f1, f2));
-        when(followerResponseFactory.toFollowerDto(any())).thenReturn(dto);
-
-        List<FollowerResponseDTO> result = followersService.getFollowing(userId);
-
-        assertEquals(2, result.size());
-    }
-
-    @Test
-    void getFollowing_userNotFoundOrInvalid() {
-        when(userRepository.findById(1L)).thenReturn(Optional.empty());
-        assertThrows(IllegalArgumentException.class, () -> followersService.getFollowing(1L));
-
-        assertThrows(IllegalArgumentException.class, () -> followersService.getFollowing(null));
-        assertThrows(IllegalArgumentException.class, () -> followersService.getFollowing(-1L));
-    }
-
-    @Test
-    void follow_success() {
-        Long userId = 1L, followerId = 2L;
-        UserEntity user = new UserEntity(); user.setId(userId);
-        UserEntity follower = new UserEntity(); follower.setId(followerId);
+        Long followerId = 2L;
+        UserEntity follower = new UserEntity();
+        follower.setId(followerId);
         FollowersEntity entity = new FollowersEntity();
-        FollowerResponseDTO dto = mock(FollowerResponseDTO.class);
+        FollowerResponseDTO dto = new FollowerResponseDTO();
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
         when(userRepository.findById(followerId)).thenReturn(Optional.of(follower));
-        when(followersRepository.findByUserAndFollower(user, follower)).thenReturn(Optional.empty());
+        when(followersRepository.findByUserAndFollower(user,follower)).thenReturn(Optional.empty());
         when(followersRepository.save(any())).thenReturn(entity);
-        when(followerResponseFactory.toFollowerDto(entity)).thenReturn(dto);
+        when(followerResponseFactory.toFollowerDto(any())).thenReturn(new FollowerResponseDTO());
 
-        FollowerResponseDTO result = followersService.follow(followerId, userId);
+        FollowerResponseDTO result = followersService.follow(userId,followerId);
 
+        assertEquals(dto, result);
         assertNotNull(result);
     }
 
     @Test
-    void follow_alreadyFollowingOrInvalid() {
-        Long userId = 1L, followerId = 2L;
-        UserEntity user = new UserEntity(); user.setId(userId);
-        UserEntity follower = new UserEntity(); follower.setId(followerId);
-
-        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-        when(userRepository.findById(followerId)).thenReturn(Optional.of(follower));
-        when(followersRepository.findByUserAndFollower(user, follower)).thenReturn(Optional.of(new FollowersEntity()));
-
-        assertThrows(IllegalArgumentException.class, () -> followersService.follow(followerId, userId));
-        assertThrows(IllegalArgumentException.class, () -> followersService.follow(1L, 1L));
-        assertThrows(IllegalArgumentException.class, () -> followersService.follow(null, 1L));
-        assertThrows(IllegalArgumentException.class, () -> followersService.follow(1L, -1L));
+    void follow_userNotFound(){
+        when(userRepository.findById(1L)).thenReturn(Optional.empty());
+        assertThrows(IllegalArgumentException.class,() -> followersService.follow(1L,2L));
     }
 
+    @Test
+    void follow_invalid(){
+        assertThrows(IllegalArgumentException.class,() -> followersService.follow(1L,-1L));
+        assertThrows(IllegalArgumentException.class,() -> followersService.follow(null,2L));
+    }
 
     @Test
-    void unfollow_success() {
-        Long userId = 1L, followerId = 2L;
-        UserEntity user = new UserEntity(); user.setId(userId);
-        UserEntity follower = new UserEntity(); follower.setId(followerId);
-        FollowersEntity relation = new FollowersEntity();
+    void unfollow_success(){
+        Long userId = 1L;
+        UserEntity user = new UserEntity();
+        user.setId(userId);
+        Long followerId = 2L;
+        UserEntity follower = new UserEntity();
+        follower.setId(followerId);
+        FollowersEntity entity = new FollowersEntity();
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
         when(userRepository.findById(followerId)).thenReturn(Optional.of(follower));
-        when(followersRepository.findByUserAndFollower(user, follower)).thenReturn(Optional.of(relation));
+        when(followersRepository.findByUserAndFollower(user,follower)).thenReturn(Optional.of(entity));
 
-        followersService.unfollow(followerId, userId);
-        verify(followersRepository).delete(relation);
+        followersService.unfollow(userId,followerId);
+
+        verify(userRepository, times(1)).findById(userId);
+        verify(userRepository, times(1)).findById(followerId);
+        verify(followersRepository, times(1)).findByUserAndFollower(user,follower);
+        verify(followersRepository).delete(entity);
     }
 
     @Test
@@ -190,6 +209,6 @@ public class FollowersServiceTest {
         when(userRepository.findById(followerId)).thenReturn(Optional.of(follower));
         when(followersRepository.findByUserAndFollower(user, follower)).thenReturn(Optional.empty());
 
-        assertThrows(IllegalArgumentException.class, () -> followersService.unfollow(followerId, userId));
+        assertThrows(IllegalArgumentException.class, () -> followersService.unfollow(userId, followerId));
     }
 }

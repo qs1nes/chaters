@@ -50,7 +50,7 @@ public class FollowersService {
     }
 
 
-    public boolean existsByUserAndFollower(Long followerId, Long userId) {
+    public boolean existsByUserAndFollower( Long userId, Long followerId) {
         log.info("Checking if followerId={} follows userId={}", followerId, userId);
 
         if (userId == null || userId <= 0) {
@@ -104,7 +104,7 @@ public class FollowersService {
                 .collect(Collectors.toList());
     }
 
-    public FollowerResponseDTO follow(Long followerId, Long userId) {
+    public FollowerResponseDTO follow(Long userId, Long followerId) {
         log.info("UserId={} attempts to follow userId={}", followerId, userId);
 
         if(userId == null || userId <= 0) {
@@ -150,7 +150,7 @@ public class FollowersService {
     }
 
 
-    public void unfollow(Long followerId, Long userId) {
+    public void unfollow(Long userId, Long followerId) {
         log.info("UserId={} attempts to unfollow userId={}", followerId, userId);
 
         if(userId == null || userId <= 0 ) {
