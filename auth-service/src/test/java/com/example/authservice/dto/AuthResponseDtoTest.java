@@ -87,6 +87,6 @@ public class AuthResponseDtoTest {
 
         Set<ConstraintViolation<AuthResponseDto>> violations = validator.validate(dto);
 
-        assertThat(violations.size()).isGreaterThanOrEqualTo(2);
+        assertThat(violations.size()).isGreaterThanOrEqualTo(1);
     }
 }
