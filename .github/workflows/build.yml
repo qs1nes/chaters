@@ -21,7 +21,7 @@ jobs:
       - name: Build User Service
         uses: docker/build-push-action@v6
         with:
-          context: ./user-service
+          context: .
           file: ./user-service/Dockerfile
           push: false
           tags: user/app:latest
@@ -29,7 +29,7 @@ jobs:
       - name: Build Auth Service
         uses: docker/build-push-action@v6
         with:
-          context: ./auth-service
+          context: .
           file: ./auth-service/Dockerfile
           push: false
           tags: auth/app:latest
