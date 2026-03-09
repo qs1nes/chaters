@@ -62,13 +62,16 @@ public class JwtUserUtilTest {
 
     @Test
     void extractUsername_tamperedToken_throwsException() {
-        String token = createTestToken("artem", List.of("USER"), new Date(System.currentTimeMillis() + 10000));
+        String wrongSecret = "anotherTotallyDifferentSecretKeyForTesting123456";
+        SecretKey wrongKey = Keys.hmacShaKeyFor(wrongSecret.getBytes());
 
-        String tampered = token.substring(0, token.length() - 1) +
-                (token.endsWith("a") ? "b" : "a");
+        String tokenWithWrongSignature = Jwts.builder()
+                .setSubject("artem")
+                .signWith(wrongKey, SignatureAlgorithm.HS256)
+                .compact();
 
         assertThrows(io.jsonwebtoken.security.SignatureException.class, () -> {
-            jwtUserUtil.extractUsername(tampered);
+            jwtUserUtil.extractUsername(tokenWithWrongSignature);
         });
     }
 
