@@ -12,13 +12,25 @@ jobs:
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v2
 
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
 
-      - name: Build and push
+      - name: Build User Service
         uses: docker/build-push-action@v6
         with:
-          file: Dockerfile
+          context: ./user-service
+          file: ./user-service/Dockerfile
           push: false
           tags: user/app:latest
+
+      - name: Build Auth Service
+        uses: docker/build-push-action@v6
+        with:
+          context: ./auth-service
+          file: ./auth-service/Dockerfile
+          push: false
+          tags: auth/app:latest
 
